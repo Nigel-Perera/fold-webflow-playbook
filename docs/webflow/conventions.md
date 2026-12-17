@@ -1,0 +1,15 @@
+# Webflow and web design conventions
+
+Apply these rules across Fold sites. Use the [creator’s Lumos references](../patterns/layout.md#source-precedence) for framework methodology, then confirm the native controls in the installed starter.
+
+| Area | Build convention | Verify | Source |
+| --- | --- | --- | --- |
+| Components | Reuse native Webflow and Lumos components. Expose changing content, images, alt text and links as instance properties. Use slots for variable structure. Scope project-specific overrides locally. | Compare two instances and check that editing one leaves the other intact. | [Lumos components](https://timothyricks.notion.site/Components-28d2df07d1a480a5a176d4fec40a573e) · [Webflow custom attributes](https://help.webflow.com/hc/en-us/articles/33961389460115-Custom-attributes) |
+| Responsive layout | Use grid for columns and flex for one-axis groups. Let spacing and widths adapt, and stack when the content crowds. | Resize between breakpoints and check long labels, CMS content, zoom and horizontal overflow. | [MDN responsive design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design) |
+| Typography | Set a consistent hierarchy, readable line lengths and spacing. Use the project’s Lumos Text Style variables. Choose semantic heading levels independently of visual size. | Review headings in order and read a paragraph at narrow and wide widths. | [USWDS typesetting](https://designsystem.digital.gov/design-tokens/typesetting/overview/) · [W3C Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/) |
+| Accessibility | Target WCAG 2.2 AA. Use semantic links for navigation and buttons for actions, visible focus, accessible names, meaningful alt text and labeled form fields. | Tab through navigation, forms and interactive components. Check focus, contrast, labels and error feedback manually. | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [W3C Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/) |
+| Forms | Provide persistent labels, clear required-field guidance and actionable errors. Verify success and failure states. | Submit valid and invalid test entries and check the configured destination. | [GOV.UK Design System](https://design-system.service.gov.uk/) · [GOV.UK Frontend](https://github.com/alphagov/govuk-frontend) |
+| Performance | Size media for its display area, reserve image and video space, and prioritize visible content. | Test representative pages on mobile. Review LCP, INP and CLS where data is available, and record which measurements were lab or field data. | [Core Web Vitals](https://web.dev/articles/vitals) |
+| Search | Give indexable pages descriptive titles, relevant descriptions and crawlable links. Bind CMS template metadata to the appropriate fields. | Inspect a static page and representative CMS items. Check generated metadata, links and indexing settings. | [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) |
+
+Run the [launch checklist](launch-checklist.md) before handoff or an authorized release.
