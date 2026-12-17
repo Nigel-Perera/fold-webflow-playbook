@@ -1,5 +1,11 @@
 # Layout patterns
 
+## Source precedence
+
+1. Use the creator-built [Lumos clone](https://webflow.com/design/lumos-clone-e8d333) and the [official Lumos documentation](https://timothyricks.notion.site/Lumos-Framework-6d1139068f7442d49494ec3b581cf09d) as the primary references for Lumos methodology. Confirm the relevant component, variant, property, and behavior in the target site’s installed starter. The clone is linked here. Its private Designer settings have not been verified.
+2. Treat Fold 2026 as a project example built by Nigel. Reuse a Fold pattern only after confirming it agrees with the creator’s workflow for the installed starter. For example, check the Fold Projects grid and filter row against official [Grid](https://timothyricks.notion.site/Grid-28d2df07d1a4808da65bd498b9dde337) and [Flexbox](https://timothyricks.notion.site/Flexbox-28d2df07d1a48058b11bd1608a39e052) guidance before transferring those settings.
+
+
 ## Repeated cards
 
 Fold Projects uses `u-grid-autofit` on its CMS list and `u-flex-horizontal-wrap` on its filter row. Autofit suits repeated items with a shared minimum width. Wrapping flex lets items with variable labels break onto another line.
