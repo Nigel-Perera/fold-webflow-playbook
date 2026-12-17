@@ -1,5 +1,8 @@
 # Webflow build instructions
 
+Apply the [Webflow and web design conventions](docs/webflow/conventions.md) during the build and run the [launch checklist](docs/webflow/launch-checklist.md) before handoff or an authorized release. Follow the [Lumos source precedence](docs/patterns/layout.md#source-precedence) for framework decisions.
+
+
 - Read the matching project note and confirm the Lumos starter version in Webflow.
 - Review the supplied Figma frame and the existing Designer structure before changing a section.
 - Reuse native Webflow and Lumos components, slots, variants, and properties. Check existing class names and component settings before adding styles.
