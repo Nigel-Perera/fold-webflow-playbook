@@ -1,0 +1,538 @@
+In this lesson, you'll learn the Lumos framework for Web Flow. A framework is like a style guide you start your project from that includes classes,
+0:077 secondscomponents, and variables to speed up your workflow. Lumos is a component first framework geared towards enterprise builds. It's born out of my
+0:1515 secondsexperience working on massive six-f figureure enterprise sites, so I know what it takes to make a website truly scalable. But even for simple landing
+0:2323 secondspages, I always start from Lumos because it includes so many components that speeds up the workflow while ensuring the site can be fast, accessible, and
+0:3131 secondsscalable. So, let's get started learning Lumos. First, go to the docs. This has all of the details on the framework.
+Chapter 2: Starting Resources
+0:3838 secondsWe'll start by grabbing the Web Flow clonable. Each project we create should start from a fresh clone, even if the version number hasn't changed. There's
+0:4545 secondsoften smaller updates to things like slider or tab components, so it's best to grab the latest. Once in the project, we can open apps and search for and
+0:5353 secondsinstall the fluid builder app. This is how we update our fluid font sizes and spacings. We'll also install SVG import, which is how we add SVGs to the page.
+1:021 minute, 2 secondsNext, let's grab the Lumos Chrome extension. This extension provides class naming suggestions and keyboard shortcuts that really speed up the
+1:101 minute, 10 secondsworkflow. So, you'll want to add that before you start. If you're designing, you can grab the Lumos Figma file. If your design wasn't created with this
+Chapter 3: Figma File
+1:171 minute, 17 secondsfile, it's totally fine. But this has helpful things like turning on the text trim by default. So the spacing matches the actual spacing we'll see in Web
+1:251 minute, 25 secondsFlow. Things like all of our different butdding components and their hover states within each of the themes and our different section spacings. So again, if
+1:331 minute, 33 secondsyour design has many more components, many more spacing variables, we can always add those in in Web Flow. This is just a helpful starting point. And on
+1:411 minute, 41 secondsthe components page in Figma, we have some example sections that we can start our design from. Now, if we hop into Web Flow, let's open the variables panel.
+1:491 minute, 49 secondsThese are all the core styles used throughout the site. In the default collection, we might have our max width, our border radius, border width, our
+1:571 minute, 57 secondsdifferent colors. Inside of the typography collection, we can have font family, weights, letter spacing, and line height. We can always apply these
+2:052 minutes, 5 secondsstyles directly. But if we head over to the style guide page, this has classes we can use attached to those different variables. So we have classes for our
+2:142 minutes, 14 secondsH1. We have classes for our weights, our line heights, our letter spacings. So we can use these classes to speed up our workflow. Now if we open up our
+Chapter 4: Component Groups
+2:222 minutes, 22 secondscomponents panel here, we have our different groupings of components.
+2:262 minutes, 26 secondsthings like our different button components, our card components, our form component and all of the elements used to create a form. Our global
+2:342 minutes, 34 secondscomponents like nav, footer, global styles, and interactive components like accordians, modals, sliders, and tabs.
+2:412 minutes, 41 secondsThese are JavaScript based components.
+2:432 minutes, 43 secondsThen our layout components like a button wrapper to hold our buttons. Content wrappers to hold headings and paragraphs, grids, divs, and sections.
+2:512 minutes, 51 secondsThen we have miscellaneous components.
+2:532 minutes, 53 secondsThese are components that go inside of a parent but shouldn't be used directly like a menu that goes inside of the nav component. Banner also goes inside of
+3:013 minutes, 1 secondthat nav component. Then we have SVG components. These are like our icons and logos. We have our typography elements.
+3:093 minutes, 9 secondsAnd we have anything related to utilities like our clickable component, our spacers and our code. And then our visual components like overlay, image
+3:183 minutes, 18 secondsand video. So these are the core categories we can create new components in. And if we head over to our pages, we
+3:253 minutes, 25 secondshave this standard page template. We can create new pages from this because it has all the elements we need to build out a page. Starting with the page wrap
+Chapter 5: Page Structure
+3:343 minutes, 34 secondswhich holds all of the content on the page. So we can easily copy an entire content of a page from one page to the next. This page wrap is set to overflow
+3:423 minutes, 42 secondsclip to prevent any horizontal scroll without disabling position sticky. Now inside that we have our global styles.
+3:493 minutes, 49 secondsThis is CSS that goes on every page of the site. Within that, we have the Lumos default CSS, and we can also add our own
+3:563 minutes, 56 secondsembed to store project specific styles if we'd like. Now, we also have our global guides. This is just a position
+4:034 minutes, 3 secondsfix div with a couple guides. So, we can check how elements are aligning with each other across multiple sections. And these guides automatically hide whenever
+4:114 minutes, 11 secondswe preview or publish. Under that, we have our nav. Under that, we have our page main, which is set to a tag and ID
+4:184 minutes, 18 secondsof main so that screen reader users can skip past tabbing all the nav links and go directly to the main content. So, this should hold all of the sections on
+4:274 minutes, 27 secondsour page. And it's a page slot here so that the client can use build mode.
+4:314 minutes, 31 secondsWithout a page slot, the client can't delete any elements or drag them around, but anything inside the page slot allows the client to delete and add elements.
+4:414 minutes, 41 secondsSo, we want to use that to enable build mode. And underneath the page main goes our footer element. And if your footer or nav design are completely different,
+4:494 minutes, 49 secondsyou can delete the elements and create your own design. These are just helpful starting components. So you don't have to manually add the nav and footer to
+4:574 minutes, 57 secondsall the pages like password and 404 that are already on those pages. Now the page wrap here has a min height of 100 svh.
+5:055 minutes, 5 secondsSo it's always at least as tall as the screen height. And it has this flex vertical. And what that allows us to do is set the page main to grow if
+5:145 minutes, 14 secondspossible. So it fills all the remaining space. Without that, the footer would be floating up towards the top of the screen. But this helps keep the footer
+5:215 minutes, 21 secondsanchored down. And the page main is also set to a flex vertical so that if we have a page with only one section and we want the section to fill the remaining
+5:295 minutes, 29 secondsspace without pushing the footer out of view, we can just give that section a flex grow and it'll fill all the remaining space of the page.
+Chapter 6: Component First Mindset
+5:385 minutes, 38 secondsA component first mindset enables clients and nontechnical teammates to easily create new pages from existing components. If we check out the example
+5:475 minutes, 47 secondscomponent page, we have some example layouts we can copy over to create a new page. On any of these, we can change the theme and it affects all children inside
+5:555 minutes, 55 secondsas well. We can change the spacing. We can also select individual elements and change their style. We can add or remove elements. And we can create new forms
+6:046 minutes, 4 secondsentirely, new slider or tab or modal components from these basic building blocks. The goal is to empower nontechnical teammates to do as much as
+6:126 minutes, 12 secondspossible to make the site truly scalable. And it speeds up the process for developers as well. So developers can create new sections from those same
+Chapter 7: Developing With Components
+6:206 minutes, 20 secondsbuilding blocks. We can drop in a section component. I'll switch its theme. Let's switch it to page top since it's at the top of the page. And on the
+6:296 minutes, 29 secondssection and container, we can add unique classes to customize this even further.
+6:336 minutes, 33 secondsWithin that container, we might add a grid component. I'm hitting my down arrow key. And then I might go ahead and add a content wrapper, which holds headings, buttons, and paragraphs.
+6:426 minutes, 42 secondsWithin that content wrapper, I'll add a heading component. And let's also add a paragraph component. And we'll add a button wrapper. And within that button wrapper, let's add our main button.
+6:536 minutes, 53 secondsWe'll duplicate it and switch the next one to our second style. So on this content wrapper here, we can change the alignment variant. And that changes not
+7:017 minutes, 1 secondonly text alignment, but also the flex alignment of any children to keep everything in sync. And within this grid, we might also add an image
+7:097 minutes, 9 secondselement. And we might give that image a height full class. So it's a height 100%. And now we have this completely
+7:167 minutes, 16 secondsresponsive section built out. Now we might also want to add a modal component here for some interaction. And within this modal, I'll go ahead and show in
+7:257 minutes, 25 secondsdesigner. We have variants for a lot of components to change its style, small and full screen in this case. And within that modal slot, I'll go ahead and paste
+7:347 minutes, 34 secondsin my form element. And I'll go ahead and change this name to be my quote form. And I'll go ahead and give this modal an ID of quote so I can link to
+7:437 minutes, 43 secondsit. And then on this modal, we can rename this and just add a quick label.
+7:487 minutes, 48 secondsSo I'll call this my quote modal. So I have a clear label in the navigator. And I'll call this my hero section. And so I'll go ahead and hide this. On this
+7:577 minutes, 57 secondsbutton here, I want it to open that modal. So I'll say get a quote. And then I can connect this with data attributes.
+8:038 minutes, 3 secondsAll of this is in the Lumos docs, but I'll say data modal trigger. And I want this to trigger the uh quote modal that
+8:108 minutes, 10 secondswe created. And so now if I go ahead and enable custom code down here, when I click that button, it's going to um show the modal. And we have that
+8:188 minutes, 18 secondsfunctionality built out um with the basic building blocks that we have here.
+8:238 minutes, 23 secondsAnd we can continue to take this as far as we want. So I might add in a quick tab component. And within that I might have a tab link. Notice how the slot is
+8:328 minutes, 32 secondsnamed based off the child I want to add here. So in this case tab link. And I'll duplicate that a few times. And I'll switch this to tab link 2 and tab link
+8:408 minutes, 40 secondsthree. And then I can just copy this grid. And I'll paste three of them within my tab content here. And what we want to do is be able to see all of
+8:488 minutes, 48 secondsthem. So on the tab, let's go ahead and preview the content. And that way we can see them all here. And I can switch this out. And so now we have this functional
+8:578 minutes, 57 secondstab component built into our site as well. And again, we were able to create all that from our basic building blocks of these components.
+Chapter 8: Component Variants
+9:069 minutes, 6 secondsNow, when the function or content of a component is different, we create separate components. So, at first glance, it looks like these arrows and
+9:139 minutes, 13 secondsthis pause button could be the same component since they share the same style, but if we check them out, they're actually built as two separate components. The arrow button component
+9:229 minutes, 22 secondshas a variant for arrow direction, which we wouldn't want showing up on the play button, and it has some default text that makes sense for that component.
+9:309 minutes, 30 secondsWhereas, the play button has different default text and it has a pause icon inside we wouldn't want to load into these other components. So when the
+9:369 minutes, 36 secondsfunctionality and content is different, we create separate components. When only the style is different, that's when we create variants. So if we wanted a
+9:459 minutes, 45 secondsversion where these tab links stack under each other and they're on side of the tab content, then we would just go ahead and create a component variant and
+9:539 minutes, 53 secondsselect any children and change their style based on that variant.
+Chapter 9: Open Vs Closed Components
+9:589 minutes, 58 secondsNow, so far we've created open components, meaning all of the content is inside these component slots where we can freely add and remove elements. So,
+10:0610 minutes, 6 secondsif we were to include this quote modal on every page of our site, and then we decide to add a new form element, this change would only be added to this one
+10:1410 minutes, 14 secondspage. It wouldn't be added across every page that used the quote modal. So, to turn this modal into a closed component,
+10:2210 minutes, 22 secondswe move it outside of the page slot, rightclick on it, and wrap it in a div.
+10:2610 minutes, 26 secondsThen we turn that parent div into a closed component. I'll call this my quote modal. Put it in my interactive group and create. And so now if I add or
+10:3610 minutes, 36 secondsremove elements inside of this uh child here because it's inside of this closed component, everywhere we include this
+10:4310 minutes, 43 secondsclosed component will be updated. Now let's go ahead and rename this section to be our CTA section. And let's say we have multiple of these across different
+10:5210 minutes, 52 secondspages of our site. and we decide we want to make a design change like maybe reducing the font size, increasing the bottom margin, that change has only been
+11:0011 minutesmade to this one instance. We would have to go back to every page that used a CTA component and change these styles like
+11:0711 minutes, 7 secondsso. So, if we wanted to turn this component into a closed component for that consistency, we would move it up,
+11:1411 minutes, 14 secondsgo ahead and wrap it in a div. And I would go ahead and turn this into a component called section CTA. We start with section so we can search for all
+11:2311 minutes, 23 secondsour different sections and we put it in the section group and create. So now everything is locked into this component. Anything I change whether
+11:3111 minutes, 31 secondsit's the text, the style will be changed across every instance. So maybe we want the CTA heading to be the same on every
+11:3811 minutes, 38 secondspage where we use this component. But if we don't, then we can actually link the text up to a component prop. So on this heading here on its text, I create a
+11:4711 minutes, 47 secondsprop. And I'll put this in a group called heading and create that group.
+11:5111 minutes, 51 secondsAnd then maybe we want to be able to hide and show the paragraph. So we would connect its visibility. I'd put that in a group called paragraph and create that
+11:5911 minutes, 59 secondsgroup. And then also be able to change the paragraph text. Let's create a text prop. And we'll put that in our
+12:0612 minutes, 6 secondsparagraph group and create. So now if we change something like maybe the font size on this paragraph, that's going to
+12:1412 minutes, 14 secondsbe updated across every instance of the component since we didn't connect that to a prop. But if we change something like the text in here, that's only going
+12:2312 minutes, 23 secondsto be updated across this one instance of the component since this is connected to the prop. And because this is a rich
+12:3112 minutes, 31 secondstext, we're able to bold certain words inside, which we couldn't do if we were just using plain text. we're able to make certain words a link and even
+12:3912 minutes, 39 secondschange the tag since this is the first one on the page. So, we have all those controls there. Now, what if we want to be able to add and remove cards to this
+Chapter 10: Slots in Closed Components
+12:4712 minutes, 47 secondslist? Right now, we can only have three cards in here. So, what we can do is we can open this section here and we'll notice that we have our grid here and within the grid or each of our cards.
+12:5812 minutes, 58 secondsNow, this grid is a slot, but it's not a slot for the entire component we have here. So, what we would need to do is
+13:0413 minutes, 4 secondsdrop in a component slot. And when we do that, we now have access to the slot on the entire section CTA component. Now,
+13:1413 minutes, 14 secondsif I were to drop a card in here, notice how no matter how many I add, they're all just inside of one column. They're
+13:2113 minutes, 21 secondsinside of a div, which is inside of the grid. What we want to do instead is make it look like these cards are inside the
+13:2813 minutes, 28 secondsmain grid. So we would give our slot a class of view display contents. And that makes it look like anything we drop in
+13:3613 minutes, 36 secondshere is a direct child of the grid itself. It ignores this middle div. And so now if we have multiple cards, notice how they're stacking within our grid.
+13:4513 minutes, 45 secondsAnd that way we can choose to maybe have three cards in one instance. Maybe in the other component we want like five cards. So we can make this section a lot
+13:5313 minutes, 53 secondsmore flexible. And here we're able to use this closed component which holds our styles together with a little bit of open flexibility. And then also we want
+14:0214 minutes, 2 secondsto mark one the name of the slot what card we want the client to drop into this. So I would just double click on this and call it card primary. And that
+14:1114 minutes, 11 secondsway the client knows exactly which component to drop into the slot. And now we have this closed styled section CTA component.
+Chapter 11: Custom Components
+14:2114 minutes, 21 secondsNow, sometimes we'll want to build a custom section without a component. So, we'll start with a section element.
+14:2714 minutes, 27 secondsWe'll give it a class of U-section. U stands for utility, so it's a reusable class throughout our site. It's set to vertical flex by default and align
+14:3614 minutes, 36 secondscenter so that if we give the section a min height, the container will be centered inside. It's also set to position relative, so if we have any
+14:4314 minutes, 43 secondsabsolute background image or video inside, it'll be contained within the section. And then it has a default background color and text color of our
+14:5014 minutes, 50 secondstheme background and text. Now we can override any of that with other utilities. So I can override the background color with a utility. We can
+14:5914 minutes, 59 secondsoverride the position back to static with a utility or the flex alignment or anything we'd like. And inside that
+15:0615 minutes, 6 secondssection, let's add a spacer. And let's go ahead and duplicate that spacer. And this allows us to adjust the top and bottom spacing within that section. And
+15:1515 minutes, 15 secondsthen in between those, let's add a div with the class of u-ash container. And for this container here, it's set to margin auto to center it. And then it
+15:2315 minutes, 23 secondshas a width of 100% minus the site margin times two. So it's leaving a little space on each side. And then it has a max width of 90 rim in this case.
+15:3215 minutes, 32 secondsWe can change that, but we could change that over to small, or we could make it full if we wanted to go all the way to the edge always. And we also have on the
+15:4115 minutes, 41 secondscontainer a container type inline size that helps with that responsiveness. Now we have different versions of the container like we can add a U container
+15:4915 minutes, 49 secondsfull if we want the element to go full width minus that site margin or we can add U container small if we want to make the container a bit smaller there and it
+15:5815 minutes, 58 secondshas a tighter max width. And we can also override the max width with other max width utilities like if I go 30CH it
+16:0516 minutes, 5 secondstightens up that max width there. So that's it for our container. Now, whenever we're giving these sections classes, we usually want to start with a
+Chapter 12: Custom Classes
+16:1316 minutes, 13 secondscustom class first. So, I might call this something like my hero compact if this is going to be a smaller hero. And this will be underscore wrap, which
+16:2116 minutes, 21 secondsmarks the start of the component. And then on top of that, I would add the U section class. So, this allows us to apply overrides that won't affect every
+16:3016 minutes, 30 secondssection. They just affect this one hero compact. So if we go to that base class, we can do things like set a minimum
+16:3716 minutes, 37 secondsheight of 100 svh. And that way we've applied that here while still inheriting the rest of the U section defaults. Now
+16:4416 minutes, 44 secondsif we make any kind of override on this custom class, it's going to override the utility. So now the style isn't coming
+16:5216 minutes, 52 secondsfrom the utility, it's coming from the custom class. And with the Lumos Chrome extension, if we hold the shift key and press up arrow, it takes us to that base
+16:5916 minutes, 59 secondsclass. And if we hold shift key and down arrow, it takes us back to all classes.
+17:0417 minutes, 4 secondsNow on this container, we want to still use our custom class. So with the Lumos Chrome extension, if I hit my right arrow key, it pulls the class name from
+17:1217 minutes, 12 secondsthe parent. And then I can call this underscore contain. And that way, if I search container, it doesn't show any custom classes. It's just showing the
+17:2017 minutes, 20 secondsutility. And now I can stack that on top. And if I head to this base class, I might make this not stretch out in height. And this override that I've
+17:2817 minutes, 28 secondsapplied here just is affecting this one instance. Even if we were to make a change here, like maybe making the container smaller, that's not affecting
+17:3717 minutes, 37 secondsevery instance of U container. That's just affecting the U container that was stacked on top of this custom class. So it makes it safe to make overrides here.
+17:4617 minutes, 46 secondsEven though it's best to apply them to the base class, if we do accidentally make a change here, it's not going to affect other U containers sitewide. And
+17:5417 minutes, 54 secondsthen within that, we can choose at any point to switch to using like our building blocks again. So things like the grid or things like the content
+18:0218 minutes, 2 secondswrapper. But if we do want our own custom classes for that, we would just add divs and call this our compact layout. And then within that a div for
+18:1018 minutes, 10 secondsour compact content. And we can use static divs for these type of things instead of components if we want. Now, if we were to turn this into a
+18:1818 minutes, 18 secondscomponent, like I'll call this section hero compact. and I'll go ahead and put that in a section folder. What we'll notice is we would need to connect the
+18:2718 minutes, 27 secondsvariants for the padding top and padding bottom and we would need to set up variants for all of our different themes. And that can be a very manual
+18:3518 minutes, 35 secondsprocess. So what I prefer to do instead is just duplicate this section custom component. That's the whole point of this component is in the variable or in
+Chapter 13: Duplicating Section Custom Component
+18:4318 minutes, 43 secondsthe component panel, we duplicate it here and then I can give it a custom name like I'll call this section CTA and create. And now when I add this section
+18:5218 minutes, 52 secondsCTA onto the page, it already has all of these different variants built in. And I can just delete the ones I don't need.
+18:5918 minutes, 59 secondsSo if I don't need an eyebrow in the CTA, I just delete that. And then I select the whole section, head over to props, and then I just delete the
+19:0819 minutes, 8 secondsunneeded props, like the props for this eyebrow. And that's much faster than recreating all these different props from scratch. Now, if we open this
+19:1619 minutes, 16 secondscomponent, we'll notice that it has a custom class called section wrap. And if we take a look at that, that custom class is applying the different themes
+19:2419 minutes, 24 secondsto each variant. So on the dark variant, we switched it over to the dark theme and on the brand variant, we switched it to brand theme. These variants are saved
+19:3319 minutes, 33 secondswithin the custom class so that we don't lose this. What we want to do is just duplicate that custom class and we'll just call it CTA wrap. This is the start
+19:4119 minutes, 41 secondsof our CTA section. And then for the container here, we'll duplicate, call it CTA contain. And for the layout here, again, duplicate, call it CTA layout.
+19:5119 minutes, 51 secondsAnd this way, we're able to keep those custom classes and just really speed up our workflow for creating unique sections. One more advantage to closed
+Chapter 14: Closed Component Advantage
+19:5819 minutes, 58 secondscomponents is that the content is saved on the section component itself, not on the individual elements. So, if we want to switch this secondary button over to
+20:0720 minutes, 7 secondsa text link sitewide, we can just go ahead and add in our button text link component. And then we can start connecting its text to the button to
+20:1520 minutes, 15 secondstext. it's linked to the button two link and any other attributes connected. Then we can just go ahead and delete that original button two. Let's connect
+20:2320 minutes, 23 secondsvisibility to button two visibility as well. And so now we didn't have to manually re-upload the text and the link
+20:3120 minutes, 31 secondsacross all the pages where this section was used. We just swap the content from one child component to another.
+Chapter 15: Automatic Spacing
+20:3820 minutes, 38 secondsFor each text element, there's some default bottom margin. This creates consistency and speeds up our workflow.
+20:4320 minutes, 43 secondsSo when I drop in an H2 heading, I don't have to guess what kind of bottom space looks good with this. The spacing is automatic. Now, if we head to variables
+20:5120 minutes, 51 secondsand under text style, we'll notice we have a single margin top and margin bottom variable and it's being updated for each heading level. So on an H2,
+21:0021 minutesit's a bit larger here. Margin top is mainly just used inside of blog post long form content, but margin bottom is used quite a lot. So if I change this
+21:0821 minutes, 8 secondsbottom margin on the H2, that's going to update across all H2s sitewide. So it makes that space much larger here. Now
+21:1521 minutes, 15 secondswe can of course always override that by doing a different custom value for that margin bottom on this one instance. But by default it inherits that default
+21:2421 minutes, 24 secondsbottom margin. And if I were to switch this to a different heading size, notice how the bottom margin is changing based on the heading level that I'm using. So
+21:3221 minutes, 32 secondsthat space is automatic. Same for the paragraph. It has some default bottom margin that can change based on the paragraph's size there. And that just
+21:4021 minutes, 40 secondsseparates it from other paragraphs or different elements we might have. Now, this button group has its own top margin. And margins by default overlap.
+21:4821 minutes, 48 secondsSo, we're not going to have the bottom margin on the paragraph combined with the top margin of the button group.
+21:5321 minutes, 53 secondsThey'll just overlap each other. So, this button wrapper here has some default top margin. I can go ahead and change that and it'll affect all button
+22:0122 minutes, 1 secondgroups sitewide. So, if we later decide we want to space all the buttons further uh or closer to the content, we can make that change. We can also edit the
+22:0822 minutes, 8 secondsdefault gap. And these are just the defaults. So just like the text elements, we can change the margin top per instance. We can override that to
+22:1622 minutes, 16 secondsmake it tighter. We can change the gap per instance. Override that. But if we don't, we'll have these defaults. And that's just important for speed and
+22:2422 minutes, 24 secondsconsistency. Now, what we'll notice is on this unique button wrapper, I've added this bottom margin just to separate it from the image here. Now,
+Chapter 16: Margin Trim
+22:3322 minutes, 33 secondswhat happens if I hide that image is we actually don't get that bottom margin anymore. And that's because the content wrapper has this U margin trim. It
+22:4122 minutes, 41 secondsremoves the uh bottom margin from the last visible child and the top margin from the first visible child. So, if I were to take that off, all of a sudden,
+22:4922 minutes, 49 secondswe have this extra space that we don't actually want here. So, it's important to have that margin trim on. It's on the content wrapper by default, and it's
+22:5722 minutes, 57 secondsalso on the container. So we can add text directly inside our container. But we can also add that class manually to any element we'd like. Now notice when I
+23:0623 minutes, 6 secondstake this image here and I were to give it maybe like a cover absolute. So it's absolute and it fills the background.
+23:1323 minutes, 13 secondsAll of a sudden that margin is also still clipped and we would expect it to not be clipped. But the reason is whenever an element is has this class of
+23:2223 minutes, 22 secondscover absolute the margin trim ignores it and it no longer treats this image as the last child. It's now treating the button wrap as still being the last child. So that's super helpful here.
+23:3223 minutes, 32 secondsNow, if we want an element to still be ignored even without the cover absolute, we can just give it a trim ignore class.
+23:4023 minutes, 40 secondsAnd when we add that ignored trim, it'll just ignore this element. It won't treat it as the last child. And this next element up will get the margin trimmed
+23:4823 minutes, 48 secondsoff of it. So cases where that's useful is on these spacer divs, for instance, I have that trim ignore class uh on by
+23:5623 minutes, 56 secondsdefault. And that way it no longer trims the margin from the spacer divs as first and last children. It'll actually trim it off all of the other elements
+24:0424 minutes, 4 secondsinstead. Now, one thing we'll notice here is we can give this paragraph a max width. I'll give it a max width of something like 50 ch. And that's working
+Chapter 17: u-child-contain
+24:1324 minutes, 13 secondswell there except for when we set our alignment to center. The text align is center, but it's no longer center aligning this element. Now, if we want
+24:2224 minutes, 22 secondsto center align an element, we can always go with a flex and we can go with a uh vertical flex to make elements stack under each other. And that'll make
+24:3024 minutes, 30 secondsit respect the alignment again. But the problem is notice how our margins changed because whenever a parent is set to flex, margins no longer overlap each
+24:3924 minutes, 39 secondsother. So the space gets a little bit larger. So instead of setting a parent element to flex, we just want to set the individual child to flex. In this case,
+24:4724 minutes, 47 secondsthe text elements. Whenever we set a a max width on a text element, we want to add U child contain. And that'll move
+24:5524 minutes, 55 secondsthis max width off of the parent and onto the child. And it'll also apply flex to this parent. So that the parent now respects our alignment here without
+25:0425 minutes, 4 secondsmessing up any of our margins or our gaps between elements. So if we take a look at that u child contain, we'll notice that that class here is set to a
+25:1325 minutes, 13 secondsvertical flex, but its left and right alignment is connected to our alignment mode. So that way it respects the
+25:2025 minutes, 20 secondsparents alignment. And if we head over to our variables here, we have this alignment mode here, which is start, center, end. We plug this into our text
+25:2825 minutes, 28 secondsalignment and our flex alignment to keep everything in in sync from that alignment switch. So that allows us to this class allows us to just have the
+25:3725 minutes, 37 secondsalignment completely connected with these max width elements. I could do the same thing on the heading. Maybe create a tighter max width here. And then I
+25:4525 minutes, 45 secondswant to add that U child contain so that it moves the max width into the child.
+25:5025 minutes, 50 secondsAnd now when I set the alignment here, it keeps all of that in sync with that U child contain. Also instead of setting
+25:5725 minutes, 57 secondsalignment from the variable dropdown, we can always add an alignment utility on any element. And so if I set alignment center for instance, it'll center
+26:0626 minutes, 6 secondseverything the same way a drop down would just in case we want to apply that to an actual section element or something that doesn't have the actual drop down on it.
+Chapter 18: Breakpointless Layouts
+26:1526 minutes, 15 secondsMost Web Flow sites look broken when the user increases their font size. For a site to be accessible, the user should be able to double their font size, so 32 pixels, without any content overflowing.
+26:2626 minutes, 26 secondsBut because Web Flow breakpoints are set with pixels, it never switches us to the next break point. It just stays on desktop indefinitely. and all the
+26:3326 minutes, 33 secondscontent overflows. The pixel breakpoints is an outdated standard. Lumos uses a breakpointless approach of auto fit
+26:4026 minutes, 40 secondsgrids and container queries to make sure that the layout wraps just like it would respond to browser zoom so no content overflows. This gives us more control
+26:4926 minutes, 49 secondsover exactly where the layout should wrap instead of having to wait for the tablet breakpoint. It makes responsiveness faster since our responsiveness is automatic, gives us
+26:5826 minutes, 58 secondsmore control, and makes the site more accessible for users.
+Chapter 19: Fluid Sizes
+27:0327 minutes, 3 secondsNow, the first tool we have is accessible fluent font sizes. Without fluent font sizes, here I have this heading just reducing on each breakpoint
+27:1027 minutes, 10 secondslike we normally would. And what we'll notice on the publish site is that whenever we zoom, the heading will eventually get smaller from an increased zoom because we crossed into a
+27:1927 minutes, 19 secondsbreakpoint. Eventually, it gets smaller again each time we cross into a break point. But this allows us to make our paragraph five times its original size without the heading ever overflowing.
+27:3027 minutes, 30 secondsWhereas in web flow, if we just double the size, the heading is already overflowing. And that's because we never cross into the next breakpoint. So this
+27:3827 minutes, 38 secondsheading just keeps getting larger indefinitely. And same with the padding here on our container. Instead of it reducing like it would on that next breakpoint, it just keeps growing
+27:4727 minutes, 47 secondsindefinitely. This is where we can use fluid sizes instead because fluid sizes will bypass the break points. So if we open our fluid builder here, we can
+27:5627 minutes, 56 secondsselect any variables we want to make fluid. I like this H2 font size. I'll make it be 5 rim, which is 80 pixels on desktop, and 2 rim, which is 32 pixels
+28:0528 minutes, 5 secondson mobile. And the screen size is set here. So, it's going to be 5 rim at a 1440 screen size. It'll shrink down to 2
+28:1228 minutes, 12 secondsrim at a 320 pixel screen size. And if I add in my container padding here, I can make that 3 rim on desktop, one rim on mobile between those two screen sizes.
+28:2328 minutes, 23 secondsNow notice we get this accessibility error because the difference between our max and min size is too large. And this is saying we won't be able to double the
+28:3028 minutes, 30 secondssize when reaching max browser zoom. And we can ignore that error for any spacing related things. We only want to worry about that with font sizes. We want to
+28:3928 minutes, 39 secondsmake sure that the difference isn't too extreme. And even if we were using breakpoint sizes, if the size was five rim on desktop and one rim on mobile,
+28:4728 minutes, 47 secondswe'd run into the same issue where we wouldn't be able to double the size at max browser zoom. So this is just a great thing to keep in mind across the
+28:5528 minutes, 55 secondsboard. But now we can actually just apply those fluid sizes here. So I'll apply that to my font size and I'll apply that to my left and right padding
+29:0329 minutes, 3 secondshere on this container. And what we'll notice is now we'll actually have the responsiveness working the exact same way it would work with browser zoom. So
+29:1129 minutes, 11 secondswhen we reach that large size, the heading still isn't overflowing. And this even works smoother than browser zoom because when we zoom, it won't
+29:1929 minutes, 19 secondsshrink down like it would normally when crossing between break points. It's going to smoothly increase all the way up. So, by default in Lumos, all of our
+29:2729 minutes, 27 secondsdifferent font sizes are completely fluid and all of our different spacings and section spacings are fluid as well.
+29:3529 minutes, 35 secondsSo, we can just open the fluid builder to edit any of those. And we can see the results in real time. So, if I start changing this H2's desktop font size,
+29:4429 minutes, 44 secondsnotice we're seeing that update right here on the page and we can preview how it's going to work. And then for our max and min screen size, those are connected
+29:5229 minutes, 52 secondsto variables in Lumos as well. So, we have that set right here. Maximum screen size of 90 rim, min of 20 rim. And that
+30:0030 minutesjust controls where the fluid sizes start scaling up and down. So, if I were to edit this here, it'll also update in the variable panel. So this is
+30:0830 minutes, 8 secondsincreasing my container max width uh based on that screen size there and I can also edit it within the variables as
+30:1530 minutes, 15 secondswell. The site margin this is the left and right space. So this keeps our content from touching the edge of the screen. We can start increasing this and
+30:2330 minutes, 23 secondsthis is completely fluid. So it could start really large and then it could shrink down to being really small here on mobile. So we can dial in both the
+30:3030 minutes, 30 secondsdesktop and mobile value for that site margin.
+Chapter 20: Avoid PX
+30:3530 minutes, 35 secondsAnything that would normally be set with pixels, like border radius, border width, drop shadows, we want to set that all with rim instead. Normally, when the
+30:4230 minutes, 42 secondsuser zooms their browser, we'll notice even if I set this border width and radius with pixels, it's going to keep increasing in size all the way up. But
+30:5030 minutes, 50 secondsif the user increases their font size, the border width and border radius doesn't keep increasing like it would with browser zoom. So, this border
+30:5830 minutes, 58 secondsradius feels a lot smaller. And same with the border width. But if we make sure that instead of using pixels, we're using rim for any of these different
+31:0531 minutes, 5 secondsvalues. So things like our border radius, we can edit that and switch that over to the rim equivalent. Things like our border width, we make sure that this
+31:1331 minutes, 13 secondsis set in rim like it normally is in Lumos by default. And by doing that, that keeps the border width, border radius, and any other pixel values
+31:2131 minutes, 21 secondsworking just like browser zoom where it's going to increase in size with the rest of the content.
+Chapter 21: Breakpointless Mindset
+31:2731 minutes, 27 secondsSo we want to avoid applying styles on lower break points. Instead of going to tablet and making these elements stack under each other on desktop, we just
+31:3431 minutes, 34 secondswant to allow wrapping when we run out of space. So, we're letting the browser decide when to wrap these elements. And this is better because if we add extra
+31:4231 minutes, 42 secondslinks, it'll just automatically wrap before we run out of space. If the user translates to a different language that's maybe a bit longer, it's still
+31:4931 minutes, 49 secondsjust going to figure out when these elements should wrap for us without us having to set that manually.
+Chapter 22: Grids
+31:5631 minutes, 56 secondsAnother tool we have for improved responsiveness is an auto fit grid. So if we drop in a grid component here, this is automatically an auto fit grid.
+32:0432 minutes, 4 secondsSo if we have two cards, it becomes a two column grid. Three cards, it becomes a three column grid. And this is just automatically responsive. Now on the
+32:1232 minutes, 12 secondsgrid, we set the minimum width for our columns. In this case, 18 rim. And it's just going to wrap before those columns get smaller than 18 rim. Now, if we want
+32:2132 minutes, 21 secondsthese cards to be able to get even smaller, we can reduce this minimum column width to something like 10 rim.
+32:2632 minutes, 26 secondsAnd now they'll get even more condensed here before they eventually wrap somewhere down here. And again, they stay condensed and then they'll wrap
+32:3432 minutes, 34 secondssomewhere there. So what it's going to do is try and fit as many cards of in here as it can while ensuring that the minimum width of these cards is never
+32:4232 minutes, 42 secondssmaller than 10 rim. Now what we can do is set a maximum column count on this.
+32:4732 minutes, 47 secondsSo, we're basically saying that even though these have a small minimum width, never or let us have more than two cards
+32:5432 minutes, 54 secondsper column and then they'll still wrap before this minimum column size gets really small there. Now, one thing we'll
+33:0133 minutes, 1 secondnotice here is because this is an auto fit, it's just going to stretch these cards out and make them fit the entire
+33:0933 minutes, 9 secondsgrid. But what we might want to do instead is we can switch this over to autofill. And when we do that, it'll just fill in the grid with some empty
+33:1733 minutes, 17 secondsspaces here. So, usually if we have a collection that we're filtering, we want to use autofill. So, that way when we have less cards, it doesn't stretch
+33:2533 minutes, 25 secondsthem. But for normal page building, we would use auto fit because we're okay with these items just kind of growing and shrinking to fill the space. Now,
+33:3433 minutes, 34 secondshere when we have these three cards, what we'll notice is when it wraps, this card is just hanging out by its lonesome. So, we might want them to all
+33:4133 minutes, 41 secondswrap at the same time. To do that, we can remove the auto fit settings and use a U grid above. This will keep a grid
+33:4833 minutes, 48 secondsabove our breakpoint, but then below the breakpoint, it'll make all the items wrap under each other. And above the breakpoint, we can set our column count
+33:5633 minutes, 56 secondsto something like a three column grid and then just let them stack under each other. Now, the point at which this wrap isn't tied to web flow breakpoints.
+34:0334 minutes, 3 secondsYou'll notice even when tablet here, these are wrapping in between the tablet breakpoint. So, we control that point from the actual container. So this is
+34:1134 minutes, 11 secondsset to threshold medium. If I give the container a class of threshold large, then it's going to wrap somewhere up here. So here in the desktop breakpoint,
+34:1934 minutes, 19 secondsit's switching from three columns to wrapping down here. If we go with threshold small, then it'll wait much longer before these wrap. So these cards
+34:2734 minutes, 27 secondsare allowed to stay side by side for much, much longer, and then they'll eventually wrap somewhere down here. So that's how we can control where it
+34:3534 minutes, 35 secondswraps. And we can create some pretty unique layouts with this. So, inside the grid, I might drop in this kind of content wrapper. And I've gone ahead and
+34:4334 minutes, 43 secondsI'll give it let's change this parent grid to be a 12 column grid again. And let's give this content wrapper a column
+34:5134 minutes, 51 secondswidth of four. So, it spans four of those 12 columns. And then let's go ahead and drop an image inside the grid.
+34:5834 minutes, 58 secondsWe'll give it a column width of eight.
+35:0135 minutes, 1 secondSo, it can span eight of those 12 columns. And let's give it a height full so it fills all of that space. And then somewhere down here they eventually
+35:0935 minutes, 9 secondswrap. Um, this is getting very condensed because our threshold when the container is small. So let's switch that over to medium so that it's not quite so
+35:1835 minutes, 18 secondscondensed. And that way this is going to wrap somewhere around here. And when it does wrap, let's go ahead and add a gap
+35:2535 minutes, 25 secondsalso to our grid. A gap row of eight to kind of space the image apart from the content like so. And so now we have this
+35:3235 minutes, 32 secondsresponsive layout that is also working with font size since it's not tied to web flow breakpoints. So that's good to go there. Now whenever this does wrap, we might want the image to be be on top.
+Chapter 23: Unset Above or Below
+35:4335 minutes, 43 secondsSo we can give the image an order of first and that moves it above but it also moves it before on desktop as well.
+35:5135 minutes, 51 secondsSo what we can do is we can unset the order. We can also unset the order either above the breakpoint or below the breakpoint. In this case, we want to
+35:5935 minutes, 59 secondsremove it above the break point. So the image goes back to its natural position, but then once things wrap, the image goes back on top. And we can also use
+36:0836 minutes, 8 secondsthis for different things. So like inside of this content wrapper, I have this div that holds the headings. And I might give this a padding block, which
+36:1636 minutes, 16 secondsis top and bottom padding. Padding inline would be left and right. But we'll go with block here. And let's go ahead and give it a padding block of
+36:2436 minutes, 24 secondssix. So we have a little bit of space where the text isn't touching the top of the image. But then when it wraps, we get all this extra space we want to get
+36:3136 minutes, 31 secondsrid of. So we can actually just give this an unset and we'll unset all styles below the breakpoint. So it clears the padding and everything off this div
+36:4036 minutes, 40 secondsbelow the breakpoint, but then above the breakpoint it gets this extra padding.
+36:4436 minutes, 44 secondsSo we can also apply these grid classes to our custom classes. So I might use UG grid above here on this layout. And I
+Chapter 24: Custom Class Grids
+36:5136 minutes, 51 secondscould limit its column count here if we'd like. And in this case, we're going to head to this list element and we'll make it span eight of the 12 columns.
+37:0037 minutesThis is just applying some custom properties. So what we can actually do is apply this under here on the custom class if we'd like. So I can add a grid
+37:0837 minutes, 8 secondscolumn start. And this allows us to say which column to start on. So if I say auto, it'll just start in its normal spot. If I say six, this will make it
+37:1737 minutes, 17 secondsstart on the sixth column. And then we can also pass grid column end and say which column to end on. In this case we can say span five additional columns
+37:2637 minutes, 26 secondsfrom where you start it. Or we can say end on negative 1 which is the last column or -2 which is the second to last
+37:3337 minutes, 33 secondscolumn. And we can also combine this grid column start and end into one property by just passing in regular grid
+37:4137 minutes, 41 secondscolumn. And then we can say start on the sixth column end ong -2. And this way we pass the start and the end into one. In
+37:4937 minutes, 49 secondsthis case, I'm going to make it start on auto. And for the end, I'll just make it span eight like we want it originally.
+37:5637 minutes, 56 secondsAnd that way it's spanning those columns there. Now on this list here, I have a couple items here. And I'm just going to
+38:0338 minutes, 3 secondsgo ahead and give this a U grid auto fit. So that way it's just our auto fit kind of style here. And we can set our
+38:1038 minutes, 10 secondsmaximum column count like we talked about before. So just like we can do with the um regular one, in this case I'm going to go to that base class and
+38:1838 minutes, 18 secondsI'll go ahead and change the row gap for when they wrap under each other to something like our space 8. So just like I can do this with the class, I can also
+38:2738 minutes, 27 secondsdo that with utilities by going gap row 8 and that would be the same way. But I typically like to not overstack utilities, limit it to mainly just one
+38:3538 minutes, 35 secondson top the custom class and that's mainly for things like grids or font size or things like that. So now that we
+38:4338 minutes, 43 secondshave that set, we can also set the minimum column size on this. If we look at our grid column settings here, these
+38:5038 minutes, 50 secondsare wrapping before the columns get smaller than 8 rim. So I could increase that to something like 14 if I want them to wrap a lot sooner. And that's where
+38:5838 minutes, 58 secondswe can set that minimum column size for the auto fit. And that way we're using this all with a custom class. Now within this column, I have another auto fit
+39:0639 minutes, 6 secondsgrid. And I have the minimum column size large enough where they can't be side by side in this context. But as soon as this parent wraps, then now there's
+39:1439 minutes, 14 secondsenough space for them to go side by side. And then once we run out of space, they'll just kind of go under each other again somewhere down here. So what we
+39:2339 minutes, 23 secondshave is this entire layout is completely responsive from the desktop breakpoint.
+39:2839 minutes, 28 secondsJust by increasing font size here, we're able to have a fully responsive layout.
+39:3339 minutes, 33 secondsNow, if we open our variables and head to the default collection. We talked about the viewport max and min, which is where our fluid sizes stop scaling up
+Chapter 25: All Variables
+39:4139 minutes, 41 secondsand stop scaling down. We talked about our site margin, which controls the left and right space, keeping our container from touching the edge of the screen.
+39:4839 minutes, 48 secondsThe site gutter here is the space in between our columns here that controls the default gap for most of our grids.
+39:5539 minutes, 55 secondsWe can make that fluid if we want, but by default, it's just a static value.
+39:5939 minutes, 59 secondsAnd then our site column count. This is the default column count our design was created in one. In most cases, 12 columns is going to be what you want.
+40:0640 minutes, 6 secondsBut if I update that to 10, notice it sets the uh 10 column grid here. And it sets that as the default for most of our grids when we switch that over. Like so.
+40:1540 minutes, 15 secondsWe also have our max width, which we talked about as the max width for a container. And by default, our main max width is just connected to the viewport
+40:2440 minutes, 24 secondsmax. So this is 90 uh * 1 rim. That becomes 90 rim for our max viewport width. And that just links our fluid
+40:3140 minutes, 31 secondsfont sizes stopping point to the container max width. So they stop scaling at the same point. We covered our max width full in case we need a container go to the edge of the screen.
+40:4140 minutes, 41 secondsWe have our border radius variables here. And we also have border width. We can add extra ones if we want a large border width or a thin one. And then for
+Chapter 26: Focus Outline Variables
+40:5040 minutes, 50 secondsthis focus here, this controls the thickness of the focus outline. And then it's offset inner. We just want to take that same thickness and use a negative
+40:5840 minutes, 58 secondsnumber. And for the offset outer, we can control how far we want that outer space to be. So, by default, when we tap onto
+41:0541 minutes, 5 secondsan element, it's going to be using offset outer. And that just keeps a little bit of a gap between the focus outline and the element in case the
+41:1241 minutes, 12 secondscolors match like they do here. We want some separation between the two. But whenever we tab onto something like this, notice how the focus outline is
+41:2141 minutes, 21 secondsbeing cropped because this link is inside an overflow hidden element there.
+41:2541 minutes, 25 secondsSo, what we would want to do with these links then is for the offset of the um focus outline, we would switch that over
+41:3241 minutes, 32 secondsto offset inner. And that way when we actually focus into this, the focus outline is going to be inside of that link instead of outside of it. So,
+41:4141 minutes, 41 secondsdepending on where the link you're using is, you might want to switch between those focus variables. And then, if we were to head back over here underneath our focus, we have our core swatches.
+Chapter 27: Color Swatch Variables
+41:5141 minutes, 51 secondsAnd you can add and remove however many of these as you'd like. uh light 100 is going to be our brightest white there.
+41:5841 minutes, 58 secondsAnd then maybe for this uh light 200, it could be kind of this off blue. And then I might duplicate that or create a new
+42:0542 minutes, 5 secondsone. And we might have a light uh 300 depending on how how many colors our design uses. So I might pull that up
+42:1342 minutes, 13 secondshere. And then I might take that blue and just darken it a little bit. So the higher the number gets, the more dark it
+42:1942 minutes, 19 secondsbecomes. And then for this dark 800, we might go with kind of like this uh bluish greenish color here. And we might
+42:2742 minutes, 27 secondsuse a color like that. And then for the 900, it needs to be even darker. This is like our darkest color possible. And
+42:3442 minutes, 34 secondsthen we can also use these colors at opacities. So for this 900 opacity 20, I'm just taking the dark 900 and turning
+42:4242 minutes, 42 secondsit down to 20% opacity. So I can use that for like border colors and different things there. Same for this light 100. I'm taking the light 100 and
+42:5142 minutes, 51 secondsmaking an opacity 20 out of it. So, we could do that with any of these different uh tints and shades. So, for light 200, we can make opacity versions
+42:5942 minutes, 59 secondsor any color we'd like. Now, for these brands, we start by editing the brand 500 variable. I can just switch that
+43:0643 minutes, 6 secondsover to any color and it makes all the tints and shades from that brand 500.
+43:1143 minutes, 11 secondsIt's just mixing this brand 500 with white. And for the darker versions, it's mixing it with black. And in this case,
+43:1943 minutes, 19 secondsbecause this brand color is so dark, anytime we have text on top it, we want to use white text. So anytime we have text on top of this brand color, we use
+43:2743 minutes, 27 secondswhite text. And for the brand text opacity 20, we just take that brand text and mix it with 20% opacity. If we have
+43:3543 minutes, 35 secondsa secondary brand color, we can create a new color in here called brand secondary 500. And we can set that to be whatever
+43:4243 minutes, 42 secondsour accent sort of brand color is. Of course, we'd want to create the tints and shades of that. And then we'd also want a text. So, we'd call this brand
+43:5143 minutes, 51 secondssecondary text. And um once we have that set, we'd go ahead and just set what we want the text color to be when on top of
+43:5843 minutes, 58 secondsthis one. In this case, it's going to be a much darker color. So, that's how we would set that there. We can control the navbar component with some of these
+44:0644 minutes, 6 secondsdefault variables. If you're not using the Lumos navbar, you can just delete the entire uh grouping of all these nav component variables. And so if we were
+44:1544 minutes, 15 secondsto head over to theme here, what we'll notice is inside of light mode, our section background color is this white color. And then we have a secondary
+Chapter 28: Theme Variable Collection
+44:2444 minutes, 24 secondsbackground color we might use for cards or different things. And in this case, we're using this lightish blue color for our background, too. And we could switch
+44:3144 minutes, 31 secondsthat around if we wanted. Then we have the text color for this section that's using this color here when inside light mode. And then heading accent. If we
+44:4044 minutes, 40 secondswere to bold a word inside of our heading, it's going to change to this brand color. Um, so we can have a secondary text color as well for like a
+44:4844 minutes, 48 secondsfaded paragraph if we want and any other text colors we want to add for each section. And then our border color, this
+44:5644 minutes, 56 secondsis going to be that dark color at an opacity when inside light mode. Now, when we switch over to dark mode, the section background color becomes dark.
+45:0345 minutes, 3 secondsOur secondary background color becomes a little bit lighter. And then the text color becomes white. And then like the border color becomes light at an
+45:1245 minutes, 12 secondsopacity. And then when we switch to brand mode, we have our primary sort of brand color, our secondary background color. The text for this is going to be
+45:2045 minutes, 20 secondsbrand text. And the border color is going to be brand text at a lower opacity. And then we can style the
+Chapter 29: Selection Color Variables
+45:2745 minutes, 27 secondsselection color. So this is when we drag over text within each of the modes. So by default, this is this purple here.
+45:3545 minutes, 35 secondsAnd if we want that to change depending on the mode we're in, like maybe inside of this brand mode, what we can do is we head over to the theme. And then inside
+45:4345 minutes, 43 secondsof brand mode, we set the selection background color to be maybe light. And then the selection text color to be
+45:5045 minutes, 50 secondsmaybe dark like that. And that way when we drag over text inside of here, it changes the selection color when inside
+45:5745 minutes, 57 secondsthe brand mode specifically. So we can control that selection color there. For the button, its background is uh purple
+Chapter 30: Button Color Variables
+46:0546 minutes, 5 secondshere. Its text is white. And then whenever we hover it, it becomes dark with a white text. So that is right here. It's purple. And we hover, it's
+46:1346 minutes, 13 secondshovering dark there. And then inside of dark mode here, it's going to be purple and it hovers white. So we can change
+46:2046 minutes, 20 secondsany of that. So within this um theme collection here, inside of dark mode for this primary button, it's purple here
+46:2846 minutes, 28 secondswith light text. And maybe when we hover it, we switch it over to hover to this uh greenish color. And we would want to
+46:3546 minutes, 35 secondsuse the brand text that belongs with that greenish color. And the border can just stay connected to the background.
+46:4146 minutes, 41 secondsSo now when we hover this button inside of dark mode, we see the entire sort of state change. And for this uh outlines
+46:4846 minutes, 48 secondsbutton, we can control what it should hover to, what its style should be inside each of the modes. So for instance, by default, this is the
+46:5746 minutes, 57 secondssecondary button. and it has a transparent background and its borders just connect it to the theme border. So it'll be whatever the border color is
+47:0547 minutes, 5 secondsfor the entire theme. But maybe inside of dark mode specifically, we want to change this border to be something more like we'll go with our brand 500 color.
+47:1547 minutes, 15 secondsAnd so now we've changed the border of that button to be this color when inside of dark mode. And we can make the entire button uh inside dark mode, this outline
+47:2447 minutes, 24 secondsone hover to have kind of this uh brand uh background color. And then we'd want its text color of the button to be brand
+47:3247 minutes, 32 secondstext whenever we hover it. And now we've updated the hover state for this outline button inside of dark mode as well. And
+Chapter 31: Text Link Variables
+47:4047 minutes, 40 secondsthen we also have for our text link component, which I believe is down here. We have um the text link right here.
+47:4847 minutes, 48 secondsit's hover state uh for this underline inside of each of the different modes.
+47:5447 minutes, 54 secondsSo by default this inside of dark mode underline hovers to this brand color. So we can control all of that from the
+48:0148 minutes, 1 secondvariables as well. If we go into theme we have the text link its default text color and then its default border color and then we hover it. What is its text
+48:1048 minutes, 10 secondsand border change to on hover? So that's the basic um different variables for the themes. And by default, we just have two
+Chapter 32: Adding New Button Modes
+48:1848 minutes, 18 secondsbutton styles here. But what we could actually do is say we have a third button style. We want to create a new variable here, new color variable. And
+48:2748 minutes, 27 secondswe can call this like um we'll call this something like a button tertiary or button three um sort of background. And
+48:3548 minutes, 35 secondsthen we just create those same variables for each instance inside of this. So I'd have the button border. So, I create
+48:4248 minutes, 42 secondsthat um under this button, which I believe is right up here. So, we'll go ahead and create that um right up here
+48:5048 minutes, 50 secondsfor button three. We'll create a color variable to match this one. So, its border and then we'll want to have its
+48:5748 minutes, 57 secondstext. And then we'll want to have its background color on hover. Background um hover. We'll want to have its border
+49:0549 minutes, 5 secondshover. And we'll set that here. And we'll want to have its text hover. And then we'll set that here. And then once
+49:1349 minutes, 13 secondswe define what that should be across each of the three different modes for that third button, we can head to our button style. And this just allows us to
+49:2249 minutes, 22 secondseasily switch between those three modes without having to um manually apply the different variables. So we would just
+49:2949 minutes, 29 secondscreate one more mode here for our third sort of uh button here. And then within that, we just connect it to the button
+49:3749 minutes, 37 seconds3's background, the button 3's um border, button three text color here, and then the background hover for button
+49:4549 minutes, 45 secondsthree, uh the border hover for button three, and text hover for button three.
+49:5049 minutes, 50 secondsAnd now we have three different color themes within each of the different sections. And when we go to apply this,
+49:5749 minutes, 57 secondsyou will notice for the button here, it has basically its hover is set to like the buttons uh background hover of that
+50:0650 minutes, 6 secondsbutton style collection. Its border on hover changes to the border and its text changes to the text hover. So it's not
+50:1350 minutes, 13 secondsreferencing like the primary or secondary or even button three variables directly. It's just referencing that
+50:2050 minutes, 20 secondsbutton style collection. And that way we can easily switch the button style without having to without having to go
+50:2850 minutes, 28 secondsto replace the hover states and everything just by switching this button style sort of mode. So by switching it to the third mode for instance we switch
+50:3650 minutes, 36 secondseverything over. So, I can just create a new variant on this button called third.
+50:4250 minutes, 42 secondsAnd on that, I can go ahead and switch its style over to the third mode. And then all of its hovers and everything will be linked correctly without me
+50:5050 minutes, 50 secondshaving to redefine all of the hovers and everything across each of the three button modes. And that just speeds up the process significantly, especially
+50:5850 minutes, 58 secondswhen you're dealing with a lot of buttons that you need to switch the styles on. um you can easily just apply those styles, especially if there's like
+51:0651 minutes, 6 secondsicons inside each button that have a different color and things like that.
+51:0951 minutes, 9 secondsYou don't want to have to go manually change that out across each of the different button styles. So having a mode switcher for button style is
+51:1751 minutes, 17 secondsextremely helpful. Then if we head back into our typography here, we have our primary font family. I can go ahead and
+Chapter 33: Typography Variables
+51:2451 minutes, 24 secondschange that to Monzerat for instance or Merryweather. And then it changes that font across everything throughout the whole site. It's all using this uh
+51:3351 minutes, 33 secondsprimary um heading or primary font family style. And we also have the weights that we plan to use with that
+51:4151 minutes, 41 secondsfamily. In this case, it's the 400 500 700. Now, if we have a secondary family under font family here, I can switch
+51:4851 minutes, 48 secondsthis over to secondary family. And I can go ahead and switch this to impact for instance. And then I would want to
+51:5451 minutes, 54 secondscreate a um number variable here. We'll call this secondary uh regular. So, we'll have that set there. And once we
+52:0252 minutes, 2 secondshave that set, um secondary regular, we'll go ahead and set the weight we want to use with this uh font. In this case, maybe 400. And that way, if we
+52:1052 minutes, 10 secondsever decide we want to use impact at a lighter weight, we just change its weight here, and it'll only affect where we're using the impact font. It won't affect the other font we're using there.
+52:2052 minutes, 20 secondsSo, we can go ahead and have that set here. And one other thing you'll notice is we have the primary trim top and trim
+Chapter 34: Trim Top & Bottom Variables
+52:2652 minutes, 26 secondsbottom variables. This just decides how much we're going to trim off of that um heading and the text to make sure the bounding box basically hugs the content.
+52:3652 minutes, 36 secondsSo depending on the font you're using, it's going to need a different uh trim top and bottom depending on the family and use. What I like to do is I just add
+52:4552 minutes, 45 secondsin a div so I can see this and I set this top padding to something like the trim top. So, text style trim top and um
+52:5452 minutes, 54 secondsor actually let's switch it over to the trim top of the actual primary family.
+52:5952 minutes, 59 secondsAnd then we'll set the trim bottom here to the primary family's trim bottom. And now if I edit this variable, I can kind
+53:0653 minutes, 6 secondsof see what it's going to do in real time by using the web flow UI. So that looks like it's aligning there for that.
+53:1353 minutes, 13 secondsAnd then if I go ahead and edit the primary trim bottom, I might go ahead and reduce it a little bit more. uh
+53:2053 minutes, 20 secondslet's cut it in half. Let's go 3 uh six or something like that. And that gets it to exactly hug the content for this
+53:2853 minutes, 28 secondsfamily specifically. Now, when we do switch the heading, if I go back here, we already set up our secondary family.
+53:3653 minutes, 36 secondsI might decide inside text style that all the H1s use that secondary family and the secondary weight, um which we'll
+53:4553 minutes, 45 secondsset here. And then instead of using the primary trim top and bottom, since this is a different font family, we'll need a trim top and bottom for that one. So
+53:5353 minutes, 53 secondswe'll go ahead and create a size variable. We'll call this secondary.
+53:5753 minutes, 57 secondsWe'll call it trim top. And then we'll go ahead and create one for secondary trim bottom. And I'll go ahead and just
+54:0554 minutes, 5 secondsplug in the values we're already using for this. So we copy it, paste it in here, copy and paste it in here. And
+54:1454 minutes, 14 secondsthen for that heading family there, we'll go ahead and select the H1 here and connect it to the secondary trim top
+54:2254 minutes, 22 secondsand secondary trim bottom. And let's do the same thing for the H2. We'll connect it to the secondary family, secondary uh
+54:2954 minutes, 29 secondsweight here. We'll connect it to secondary trim top and secondary trim bottom. So across the H1 and H2, they're
+54:3654 minutes, 36 secondsusing these styles. And then what we'll notice is that they have the correct styles, but because this is a different font, we're trimming a little too much
+54:4454 minutes, 44 secondsoff that. So we'll go ahead and go back to that div we created right here. And let's switch that over to the secondary
+54:5254 minutes, 52 secondstrim top and secondary trim bottom. And that way we can just edit that variable here. So off the trim bottom, we need a
+55:0055 minuteslittle bit more. Let's edit that. and we'll increase it a little bit to make sure that this heading is hugging the actual bounding box. And that looks good
+55:0855 minutes, 8 secondsfor what we need there. So, we can leave that set. And that's how we set up those trim variables there. Now, also in our
+55:1555 minutes, 15 secondstypography, if we want to add even more letter spacings, we can add those. If we want to add more line height variables, we can add those as well. Uh any more
+Chapter 35: Other Typography Variables
+55:2455 minutes, 24 secondsfont sizes, we can add to here. And then our text transforms are all here as well. So within the text style, this is
+Chapter 36: Text Style Collection
+55:3055 minutes, 30 secondswhere we set the font sizes. Like the H2 is referencing that H2 font size. It's referencing kind of this um small line
+55:3955 minutes, 39 secondsheight. It's referencing this tight letter spacing. Um we can set it to be all caps. If we want it, we do
+55:4655 minutes, 46 secondsuppercase. We can set its margin top and bottom, its font families, its trims, and also its text wrap. On the
+55:5455 minutes, 54 secondsparagraphs, we usually want text wrap pretty. So, this is usually what you want for paragraphs. Um, it just makes sure that there's there's never just one
+56:0256 minutes, 2 secondsword on the last line. And then for headings, we usually want text wrap balance. Um, but we can control that uh default text wrap across all of those
+56:1056 minutes, 10 secondsstyles. Now, in spacing, we have our different spacing variables. This is for spacing apart elements within a section.
+Chapter 37: Spacing Variables
+56:1756 minutes, 17 secondsUh, so this is used on like headings and the buttons, groups, top margin, um, all of that. And we can use the spacing
+56:2556 minutes, 25 secondsscale here. And then we have the actual section spacings. These are larger so that elements if we use an one of these
+56:3356 minutes, 33 secondsand space apart an element, it won't look like it's in two separate sections because this value is still smaller than any of our section spacings. Um, so we
+56:4256 minutes, 42 secondscan control those all from the fluid builder, but these are where our spacings are stored. In our alignment, this is just where we switch our
+Chapter 38: Other Variable Collections
+56:4956 minutes, 49 secondsalignment modes for text and flex alignment. Our column count, this is where we switch our different column counts for all of our grids. And then
+56:5756 minutes, 57 secondsfor our gaps, this is where we can switch out our gaps here. And this is mainly just for like the auto fit grid just to make sure that the gap stays in
+57:0557 minutes, 5 secondssync. Um, so that is our main variables there.
+Chapter 39: Flex Classes
+57:1057 minutes, 10 secondsNow, we also have alignment utilities of justify content and align items. and when you're unsure of when to use each
+57:1857 minutes, 18 secondsone. So for align items here, we're dealing with how each item is going to align. So we couldn't take this one item and say align it to the end because it would just run into this other content.
+57:2857 minutes, 28 secondsSo align items in this case because it's in a horizontal flex deals with moving this item up and down. So if I do align items on this parent flex and I say end,
+57:3857 minutes, 38 secondsit pushes them all to the bottom. Now, in this case, if I do justify content and I say end, we're talking about taking this grouping of content and
+57:4657 minutes, 46 secondsmoving it over to the end. Now, whenever the flex direction is vertical, items are stacking under each other. It's going to do the opposite. So, align
+57:5457 minutes, 54 secondsitems doesn't move elements up and down anymore because you can't take this one item and move it up. It would run into the button above it. So, what we do
+58:0158 minutes, 1 secondinstead is um we would actually justify content. This is the whole grouping of content that we would move up to the start in this case. So justify content
+58:1058 minutes, 10 secondsis now moving elements up and down whereas align items would move individual items side to side um doing the opposite of what we'd have here. Now
+58:1858 minutes, 18 secondseven though we have this align items in and it's pushing each of these items to the end on an individual item we can do align self so on a child and we can say
+58:2758 minutes, 27 secondsalign it to the start so it overrides what its parent told it to do or we can do stretch and then it'll stretch out and fill. So we can also align
+58:3658 minutes, 36 secondsindividual items. Um, but on the actual grid or flexbox, we do align items and justify content. So to see this all in
+58:4458 minutes, 44 secondspractice here, let's go ahead and remove some of these classes. And let's go ahead and just add an image into our
+58:5158 minutes, 51 secondsgrid. So what we'll notice here is if we go to maybe a larger screen size is that this content block is centered within
+59:0059 minutesthe parent and that's because the content wrapper has a line self center by default. So it just centers it whereas if that was off, it would just stretch. Now, if we go up to the whole
+59:0859 minutes, 8 secondsgrid, in this case, we want to align items. So, we could do align item center, and that would make sure that this text box is centered with the
+59:1559 minutes, 15 secondsimage. And then on shorter screens where the text is larger, this image is centered with the text because we're aligning all items to center within this
+59:2359 minutes, 23 secondsgrid. I'm going to take that off though because I actually don't want that. We only want to align the self, the content block to center. So, I'll do align self
+59:3259 minutes, 32 secondscenter in this case. And we'll leave the image stretching. And we just need to make sure we give it height full so it can fill that stretch. But what that
+59:4059 minutes, 40 secondsallows us to do is make sure that the image is always as tall as the text at least. But if the image is taller, then that content blocks will just center itself within that parent.
+Chapter 40: Visual Components
+59:5259 minutes, 52 secondsInside our container, let's drop in our video component here. And this is just a looping video. We need the direct link
+59:5959 minutes, 59 secondsto the video file. So it can't be like a YouTube link. It could be like Vimeo Pro or AWS or something that gives you direct links to the file. Now, before
+1:00:081 hour, 8 secondsthe video is loaded, we get this background color here showing that something's going to load in and that's coming from this U background skeleton class. So, just by applying that class
+1:00:171 hour, 17 secondsthere. Now, for this video here, I'm going to give it a cover absolute. So, it's position absolute 100% within height. And then because it's inside the
+1:00:251 hour, 25 secondscontainer, I'm going to need to give it z-index negative. So, it's underneath all the content. And then I'll go ahead and drop in an overlay component. And
+1:00:321 hour, 32 secondsthis allows me to choose my darkening opacity here. And then that's absolute with the negative Z-index as well. And then I could grab an image if I want a
+1:00:401 hour, 40 secondsbackground image. And I could set that to the same cover absolute with the same Z-index negative so that it goes underneath everything. And I would put
+1:00:481 hour, 48 secondsthat behind the overlay and potentially behind the video as well. So before the video loads in, we would just see the image under that. So that's how we can
+1:00:561 hour, 56 secondsset up our background elements. Now, we also have inside of this button here and any of our elements, we have this clickable component. So, even if we were
+Chapter 41: Clickable Component
+1:01:041 hour, 1 minute, 4 secondsto build a simple card for accessibility, we we wouldn't want to turn the whole card into a link because then the screen readers have to read way
+1:01:121 hour, 1 minute, 12 secondstoo much content. So, we just add in a clickable element inside of that card.
+1:01:171 hour, 1 minute, 17 secondsAnd this clickable component, it's just a position absolute link that covers the whole parent. And there's a link block
+1:01:231 hour, 1 minute, 23 secondsand also an HTML button tag inside. So it'll automatically use the right one.
+1:01:291 hour, 1 minute, 29 secondsSo basically if this link is set to go to a page or something, then it'll show the link. But if this isn't set, it'll use the HTML button tag. So this can
+1:01:381 hour, 1 minute, 38 secondslike open a modal or do some kind of action on the current page. Now, if we were to open this up inside both the link and button, there's some text with
+1:01:461 hour, 1 minute, 46 secondsa class of screen reader only. So this is just some hidden text that the screen reader will read when focused on the button or link. And we apply that text
+1:01:551 hour, 1 minute, 55 secondshere. So, I might say read the story or whatever I want this card to say when the user focuses on that link. Now, for
+1:02:021 hour, 2 minutes, 2 secondsthe type here, it's set to button by default, but if this is used inside of a form, I could switch it to submit so that clicking on this link would submit
+1:02:101 hour, 2 minutes, 10 secondsthe form or reset so that clicking on the link would clear out all of the fields. And I can also add for target_lank so it opens in a new tab.
+1:02:201 hour, 2 minutes, 20 secondsThis is helpful when this link is connected to a CMS field and we lose the open in controls. So here we are able to just set the target in here from there.
+1:02:301 hour, 2 minutes, 30 secondsNow that's all for our clickable component. Now I also want to show what happens when we have an icon. So if I were to copy this icon as SVG and then
+Chapter 42: Icon Components
+1:02:391 hour, 2 minutes, 39 secondsfrom Figma, we talked about using the SVG import app at the start of this. So let me go ahead and click in this box and paste to bring in that SVG. Now,
+1:02:481 hour, 2 minutes, 48 secondsinside of this SVG, it's a path and it has a stroke width. So, here we have basically a stroke path component. And
+1:02:561 hour, 2 minutes, 56 secondsfrom there, under settings, we would copy the path settings on this path. And then just delete the path and paste it into here. And then we would do the same
+1:03:051 hour, 3 minutes, 5 secondsthing. Duplicate the path. Copy the path settings here. And then we can delete this path. And then just paste it in
+1:03:121 hour, 3 minutes, 12 secondshere. And so this path is connected to our border width variable. and it has a vector effect non-scaling stroke to make
+1:03:201 hour, 3 minutes, 20 secondssure everything's sized correctly. So for any outline SVGs, we want to use that stroke path component. On all our SVGs, we want to add U- SVG. And this
+1:03:291 hour, 3 minutes, 29 secondsremoves the default bottom spacing and it gives us all the correct styles. And then we just turn this into a component.
+1:03:351 hour, 3 minutes, 35 secondsI can call this icon arrow out. And I can go ahead and put it in my SVG group and create so that whenever I search for
+1:03:441 hour, 3 minutes, 44 secondsicon, I see all my different icons. If I search for icon arrow, I see the different arrow icons. And then we would set the font color and the width and
+1:03:531 hour, 3 minutes, 53 secondseverything from a parent div. That way, the same icon can be used at multiple different sizes and styles. So that's how we create our icon component.
+1:04:011 hour, 4 minutes, 1 secondLastly, we have our starter CSS component. And so anytime we want to store CSS in a component, we can unlink this and just write our CSS that belongs
+Chapter 43: Code Components
+1:04:101 hour, 4 minutes, 10 secondsto a specific section. And then same thing for our starter.js, JS. We can drop in this component, unlink it, and then add any JS that belongs to a
+1:04:191 hour, 4 minutes, 19 secondsspecific component. So, that's an overview of the components, variables, and classes in Lumos. I hope that this lesson helps you get started in using Lumos for your projects.
+
+Sync to video time

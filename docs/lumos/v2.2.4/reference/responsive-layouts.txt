@@ -1,0 +1,177 @@
+Chapter 1: Introduction to Lumos
+0:011 secondIn this lesson, we'll cover how to create layouts in Lumos using the new Lumos responsive variables and layout system. We'll cover how to replace previous workflows like UG grid above.
+0:1111 secondsNow, in Lumos, there's four key screen sizes in there based on container queries so that when the user increases their font size, the layout can wrap instead of our design looking broken.
+0:2020 secondsSo, we have the large, medium, small, and extra small screen size. We can adjust those screen sizes from our global styles. So, if we open that up
+Chapter 2: Configuring global styles
+0:2828 secondshere, we have our medium screen size is 50mm, our small is 35mm, and our smallest is 20M. So, by changing those
+0:3737 secondsthree numbers, we can change where our layouts wrap throughout the entire site.
+0:4141 secondsEverything from sliders, tabs, and any custom layouts we build going forward.
+0:4646 secondsNow, here what we'll notice is we can go ahead and set this grid component to be a 12 column grid here on our large screen size. And I'll go ahead and set
+0:5454 secondsthis uh first uh content wrapper here to be a column span of five. And I'll set this image here to be a column span. And
+1:031 minute, 3 secondswe'll go something like seven. And so when we do that, what we'll notice is when we go to our medium screen size,
+1:101 minute, 10 secondsit's set to one column. And the layout just automatically wraps. And we didn't have to manually clear the column spans on the screen size. That's because when
+Chapter 3: Responsive layout utilities
+1:181 minute, 18 secondsit switches to one column, what it's doing is actually just switching the element to a display of flex, similar to
+1:251 minute, 25 secondsthe way the previous U grid above class used to work. So we don't have to manually clear the column count. Now I can leave this inheriting from the
+1:331 minute, 33 secondsprevious screen size on medium and then on small I might switch it to one so that the layout wraps here. Let's say we
+1:401 minute, 40 secondsalso want to give this a bit of padding top and bottom. So we'll give it some padding block and let's go with eight.
+1:471 minute, 47 secondsAnd let's say we want to automatically clear that padding when the layout wraps. So what we can do is go ahead and do all unset and we'll unset all the
+1:551 minute, 55 secondsstyles on this element on the small screen size so that all those styles go away. And let's say we want to pull the
+2:032 minutes, 3 secondsorder up on this image. So I can do order first and I can apply that to the small screen size so that this element
+2:112 minutes, 11 secondsjumps up to its first position only on that small screen size and below but on all the larger screen sizes it's in its
+2:182 minutes, 18 secondsdefault position. And we can use utilities to do things like hide elements with display none. Uh do display contents to ungroup elements
+2:272 minutes, 27 secondsacross screen sizes. Um we can change order to first auto last. Um we can unset all of its styles. So there's a
+2:342 minutes, 34 secondslot we can do with the responsive utilities. Now the problem with these is let's say we duplicate this and we want to reuse this layout with different
+Chapter 4: Layout components
+2:432 minutes, 43 secondselements in different ways across our site. Well, let's say we need to make a change like changing the order on this image or where things wrap or even just
+2:512 minutes, 51 secondschanging the gap on the grid. Let's go gap row of eight. Now any changes we make here we have to manually do across
+2:582 minutes, 58 secondsevery instance of this layout. So we lose a lot of global consistency. That's where the new layout component really
+3:063 minutes, 6 secondscomes in to save the day. So, first of all, with this layout component, we can drop it in and it just can use less divs
+3:133 minutes, 13 secondsbecause the content wrapper itself was two divs. And with this new approach, we can just drop in the heading, paragraph, button wrapper directly into column one.
+3:213 minutes, 21 secondsWe don't even need the content wrapper.
+3:233 minutes, 23 secondsWe can drop the image or video directly into column 2. And we can delete the original. And then on this layout component we have variants like we can
+3:323 minutes, 32 secondsgo for the columns one. And so here we are able to reuse this layout and we're able to edit it. So let's go into the
+3:403 minutes, 40 secondslayout. And if we find a layout we like like let's say this columns one we can actually duplicate that and use it as a starting point for a new layout. So I'll
+3:483 minutes, 48 secondscall this my 5x7. So I have a five column 7 column and uh I'll duplicate that variant. And so what I want to do
+3:563 minutes, 56 secondshere is I can set the gaps and everything on this parent. I can go into the child. This is where the grid's set.
+4:024 minutes, 2 secondsAnd I can go ahead and set the column count on this grid. Notice it's a two column grid. I can switch that over to 12. Um let's do that here. And let's go
+4:124 minutes, 12 secondsover to this first column. And let's give it a grid column. And we'll say span over five. And let's go to the second column and give it a grid column.
+4:234 minutes, 23 secondsand let's say span over uh seven. And when we've done this here, what we'll notice when I switch it over to this new
+4:314 minutes, 31 secondsvariant, we have this layout that we can now reuse with different types of content. And if we edit the style of this layout, it's going to update every
+4:394 minutes, 39 secondsinstance of this layout. So, it's much better than the old utility kind of approach. Now, here what we'll notice is we might want to go ahead and take this.
+Chapter 5: Advanced responsive styling
+4:484 minutes, 48 secondsNotice how it's a grid here on our large screen size and it switches to flex on the medium screen size. I could switch it to flex on the small or the extra
+4:564 minutes, 56 secondssmall screen size and we can also switch it to display none on any screen size.
+5:025 minutes, 2 secondsSo we could do that as well. Um, so if we look at our global styles, we'll notice we have responsive variables and
+5:105 minutes, 10 secondsthese are more powerful than the utilities because we can actually override these across different variants and we can use them with custom classes
+5:185 minutes, 18 secondsand anywhere we want to use them. So we can switch elements to flex or none across different screen sizes. We can
+5:255 minutes, 25 secondschange the flex direction between uh vertical and horizontal. we can change our alignments and even our position um
+5:335 minutes, 33 secondsacross different variants. So what I'll notice here is we can go ahead and take this um we'll go ahead and take this
+5:405 minutes, 40 secondslayout is wrapping uh to flex on the medium screen size. So let's go ahead and add some top and bottom padding to this column on this variant. So we'll
+5:485 minutes, 48 secondsadd a calc and we'll go with five rim top and bottom and we'll say apply this to the large screen size. So this large
+5:565 minutes, 56 secondsis set to one on uh this screen size, but on medium it's going to automatically switch to zero. So this padding will be automatically cleared out without us having to do anything
+6:056 minutes, 5 secondselse. Now we could use uh any number we want here or we can just search for a specific variable like space 8. And now I can copy that and I'll use that. I'm hitting my equal sign to pull this up.
+6:166 minutes, 16 secondsI'll use that as the bottom padding. And so now this top and bottom padding set here and it's automatically cleared here. Now we can also if we go ahead and
+Chapter 6: Alignment and variants
+6:246 minutes, 24 secondscheck this out um we'll notice that alignment is set here. And uh previously we used alignment variables uh to switch
+6:326 minutes, 32 secondsthe variable mode. But in the most recent version what we'll notice is that instead of alignment variables uh this X
+6:406 minutes, 40 secondshere is just set to inherit from the X alignment on the parent. And same for this text uh it's set to just inherit
+6:486 minutes, 48 secondsfrom its parents alignment. Now, in the parent element here, we never want to set a parent that has text to flexbox because it messes up the margins, but we
+6:576 minutes, 57 secondscan still apply alignments to this parent here. Um, so I can do align items and justify content and I can set that
+7:057 minutes, 5 secondshere and it's not actually really going to affect this element at all since the element is in flex, but it will affect the children like the heading and the
+7:127 minutes, 12 secondsbutton wrapper inside since they're just inheriting from that parent. So for this text alignment here, I've gone ahead and set it to center on the medium screen
+7:217 minutes, 21 secondsand then start, which is left alignment on the uh larger screen. So I could switch this to end if I want it to be right aligned. I could do center on
+7:307 minutes, 30 secondsdesktop and then I could do uh start, which is left align on the medium screen. And whatever value we use there
+7:377 minutes, 37 secondsfor text align, we just also want to apply it to our line items and justify content so that these three values are all in sync. And that will keep things
+7:457 minutes, 45 secondscentered here. And then when it wraps, it switches to left align. And if we want, we can go ahead and switch that over to being um wrapping at a different
+7:557 minutes, 55 secondsscreen size. If we wanted it to switch to a different alignment on the small screen or wherever we want it to switch, we can go ahead and do that there. So,
+8:038 minutes, 3 secondsI'll go ahead and just clear that out here. And another thing is on this column here, notice how we have like a
+Chapter 7: Aspect ratio and radius
+8:118 minutes, 11 secondsdefault aspect ratio. We have overflow clip and we have a border radius. So what that allows is across each uh
+8:198 minutes, 19 secondsvariant, let's just remove some of this text so we can see uh we have a smaller ratio here. Um across each variant that
+8:278 minutes, 27 secondswe can save the aspect ratio we want to use with that variant. So this one is more of a square. We can save the border radius. So this one uh doesn't actually
+8:358 minutes, 35 secondshave any border radius. Whereas if we go to the breakout variant, this one is going to have rounded corners just on
+8:428 minutes, 42 secondsthe sides here and not on this side. And so we can save all that on per variant by just editing the component here. And
+8:528 minutes, 52 secondsnotice how we've gone ahead and set the border radius here to being um the main border radius, but only on our large screen size for these two corners. And
+9:009 minutesthat border radius automatically goes away on the next screen size. Um, so we can kind of just dial in exactly what that should be. And that way, regardless
+9:099 minutes, 9 secondsif we have a image in here or if we have a video or whatever it is, it's going to get the aspect ratio and the border
+9:169 minutes, 16 secondsradius from this column 2. Now, when we drop in a uh element that is not a visual, like let's say we drop in an
+Chapter 8: Visual element constraints
+9:259 minutes, 25 secondsaccordion list and we have accordion items in here, uh what we'll notice is that that border radius and everything just kind of goes away automatically.
+9:349 minutes, 34 secondsAnd the way that that's happening is here we have some code that says for uh this column 2 whenever it has any child
+9:439 minutes, 43 secondsthat is not an image video iframe or overlay then go ahead and remove the default aspect ratio from column 2
+9:509 minutes, 50 secondsremove its border radius and overflow so that we're not cropping or forcing any nonvisual element to an aspect ratio. Uh
+9:589 minutes, 58 secondsbut when we have only a visual element in here like one of these then it gets that default ratio. So if I have an
+10:0510 minutes, 5 secondsimage in here inside column with an accordion uh column 2 will not have any kind of aspect ratio at all. Um but when
+10:1410 minutes, 14 secondsI have only the image that's when column 2 gets its aspect ratio and its border radius and everything like that. Now notice how on this variant um this
+10:2310 minutes, 23 secondselement here is aligning to the middle and that's because this column here has this align self center. So I could
+10:3110 minutes, 31 secondsswitch it to align self start and that would put everything up to the top like so. Um or I could just say on this one
+10:3710 minutes, 37 secondscolumn uh I can give it an align self start here if I want to make an override here without having to create a whole
+10:4410 minutes, 44 secondsnew variant. Um so we can do that here as well. But if you find yourself using a particular combination of classes a
+Chapter 9: Sticky positioning
+10:5110 minutes, 51 secondslot, that's when it can be helpful to just make an entirely new variant. Um, so that way you have more global control over a certain combination of styles uh
+11:0011 minutesthroughout your site. But if you just need a quick one-off override without making a whole different variant, um, it can be helpful to just use the classes.
+11:0911 minutes, 9 secondsSo here we've gone ahead and set that.
+11:1111 minutes, 11 secondsUm, we'll notice that even on the sticky variant here and with the sticky variants, we'll notice that basically
+11:1911 minutes, 19 secondsit's uh sticky here and it's doing its thing and then whenever it wraps, it's no longer sticky. So the way this is
+11:2711 minutes, 27 secondsworking if we open this component is this column here we've gone ahead and set to uh be sticky by default and
+11:3411 minutes, 34 secondsswitch to position relative on the medium screen size and then have some top offset by default and then zero out that top offset on our medium screen
+11:4311 minutes, 43 secondssize. So that position and that top are set here. Um so that allows us to have an element that's sticky here and then
+11:5111 minutes, 51 secondsautomatically goes to relative when the layout wraps. And so all of these uh variables we can use with the custom
+11:5911 minutes, 59 secondsclasses. And previously this would require writing a lot of custom code for our container queries. And we're able to
+12:0512 minutes, 5 secondsdo this much more uh easily here um by just using the responsive variables for these different kind of layouts. So
+12:1312 minutes, 13 secondslet's go ahead and add our image back in. So we built this uh component. We've edited its style across couple different
+Chapter 10: Responsive grid cards
+12:2212 minutes, 22 secondsscreen sizes. And what's nice about this is any other components like whether it's a slider, whether it's a grid full
+12:2912 minutes, 29 secondsfilled with cards um are going to be attached to those same screen sizes. So let's say on this large screen, we
+12:3712 minutes, 37 secondsactually just want uh one column. So the cards are stacked like this. Let's go ahead and give it some margin top while we're at it. Um and then whenever our
+12:4512 minutes, 45 secondslayout wraps here on the medium screen, let's say we want it to go to two or three columns even. Um, and then on the next the small screen, it can switch to
+12:5412 minutes, 54 secondstwo. And then on the next screen, it can go ahead and switch to one. So, anything we're changing, whether it be padding on
+13:0213 minutes, 2 secondsthe card or the layout or anything we're changing at all, um, will be perfectly in sync with the the break points and
+13:0913 minutes, 9 secondsthe layouts set on our grids, on our sliders. Um, they're all connected to the same responsive variables. So now
+13:1713 minutes, 17 secondsthat we have that set, let's just look at building this with a custom layout.
+Chapter 11: Building custom hero
+13:2213 minutes, 22 secondsSo let's go ahead. I'll just drop in a section. I'll call this a hero wrap. And I'll go ahead and add in some spacers.
+13:3113 minutes, 31 secondsAnd I'll go ahead and add a hero contain. And I'll give this a container class. And I'll go ahead and drop in a div here. And I'll call this layout.
+13:4213 minutes, 42 secondsHero layout. And then here we could go ahead and just um I like to keep the styles on the base class instead of
+13:4913 minutes, 49 secondsusing a utility. Um I just find it's a little easier to work with across varants of the component and stuff. So to do that we just apply grid uh one row
+13:5813 minutes, 58 secondsand then we'd set our gap here to be our site gutter. And then for the column count we don't want to just like
+14:0614 minutes, 6 secondsincrease the column count here because the columns could overflow. They all need that min width of zero. uh like so which is tedious to do manually through
+14:1414 minutes, 14 secondshere for each column. Uh so instead it's easier just at the bottom to do grid template columns and then say repeat uh 12 times if I
+14:2414 minutes, 24 secondswant a 12 column grid and then a min max of 0 1 fr so that the min value zero max is 1 fr and that way we get perfectly
+14:3214 minutes, 32 secondsevenly sized columns uh 12 times and that creates our grid without having to use any kind of utility. Now if you are
+14:4014 minutes, 40 secondsusing a utility you would just give it a U- grid custom class and that sets the grid it sets um one row the gap there
+14:5014 minutes, 50 secondsand then the grid template columns its repeat is connected to a variable. So we could um just change it out manually
+14:5714 minutes, 57 secondshere. I could say repeat 12 times or um because it's connected to that variable there we can change it the variable from up here. So that's another way to do it.
+15:0715 minutes, 7 secondsEither way works perfectly fine. Um, and then once we have that grid, we go ahead and drop in a div for our hero content.
+15:1515 minutes, 15 secondsAnd then we go ahead and set it to a grid column. And I'll go ahead and say span um five. And then I'll drop in a
+15:2315 minutes, 23 secondsdiv for my hero visual. Uh, I'll call it hero visual wrap. And give it a grid column. And let's go ahead and say span
+15:3215 minutes, 32 seconds7. And for this content, what we want to do is go ahead and under class attribute and give it a margin trim class. And
+15:4115 minutes, 41 secondsthat way it just trims off any margin from any children. I usually want that on all content. And we'll go ahead and just drop in a heading component in
+15:5015 minutes, 50 secondshere. Now, we might want to be able to override this heading across variants of the parent component. So to do that, we
+15:5715 minutes, 57 secondswould want to unlink this component. So I can detach. Now notice how it gave it this combo class. It's cuz I unlin when I was on uh not the base variant. So, I'll switch it over to the base variant.
+16:0816 minutes, 8 secondsThen, I'll unlink. Now that we don't have to worry about combo classes or anything. Now, I'm going to remove this class and give it a custom hero title
+16:1516 minutes, 15 secondsclass. And then, I'll give it a U text style, whatever I want the font size to be. I'll go H2 in this case. And then
+16:2316 minutes, 23 secondsI'll do the same for my paragraph. It's already on the base variant, so I can just unlink it, remove its class, and
+16:3016 minutes, 30 secondsI'll give this hero text. And then U text style. Let's go with H small. So we're changing the font size there. And
+16:3816 minutes, 38 secondsthen we can kind of just um maybe give it some margin bottom of text. We could use utilities. I prefer to keep less
+16:4516 minutes, 45 secondsutilities when we're building custom components like this and just reach directly for the variables we need. So I'm adding that margin bottom there. Um
+16:5316 minutes, 53 seconds[snorts]
+16:5416 minutes, 54 secondsand we have that set. So let's turn this into a component. Let's call [snorts] this section hero. And let's go ahead and put it in the group uh section and
+17:0317 minutes, 3 secondscreate. And for this, we don't want to really just drop in an image component.
+17:0617 minutes, 6 secondsIt's much easier to use the actual elements when you're building um layouts like this. Whenever you're using the
+17:1417 minutes, 14 secondslayout component, you can only use components inside. So that's why we would use like an image component. But whenever you have direct access here,
+17:2217 minutes, 22 secondsit's easier just to um use the plain elements. Um, so let's go ahead and give this um a hero visual image. Let's give
+17:3017 minutes, 30 secondsthis a cover absolute so that it just fills its parent. Let's set that parent here to position uh relative. Let's give
+17:3717 minutes, 37 secondsit a default aspect ratio. Um, we also probably want to give it a width and height of 100%. Uh, so that if there's
+17:4517 minutes, 45 secondsmore text in here, it can kind of stretch out like so when needed. And on this column here, notice how we get this
+17:5317 minutes, 53 secondslittle extra space. We can set this to be align self and we can do center. So we can vertically center it. We could do end if we want to push it to the bottom.
+18:0318 minutes, 3 secondsNow the problem is when the layout does wrap eventually um this uh when it's set to end this element will be anchored
+18:1018 minutes, 10 secondstowards the left of the screen unless we give this element the width 100%. So, wherever we're doing align self, we want to make sure that element has width
+18:1918 minutes, 19 seconds100%. So that when the flex direction changes, uh, this align self isn't affecting the left and right alignment.
+18:2518 minutes, 25 secondsIt only really just affects top and bottom alignment. So, I'll keep that set to center here. Um, on the visual wrap, we could also do overflow clip. We could
+18:3418 minutes, 34 secondsdo a radius if we want. Um, anything we want it to have there, we can set. Um, and then changing where this layout's
+18:4218 minutes, 42 secondsgoing to wrap for that. Let's go ahead and go ahead and go to the bottom. We'll do display
+18:4918 minutes, 49 secondsand I'm going to use the var of flex medium. So, it's going to be a flex on the medium screen size. Add a comma and
+18:5718 minutes, 57 secondsI want it to be grid on my larger screen size. So, when I do that, notice how all the UI is hidden for like the gaps and
+19:0419 minutes, 4 secondsstuff. The settings are still there. The UI is just hidden. So, it's flex here um on the medium screen size. So what I can
+19:1119 minutes, 11 secondsdo is I'll just copy this uh temporarily and clear that out. And what I want to do is I want to set that row gap.
+19:1819 minutes, 18 secondsUsually do that on the base class. So let's set that row gap to space 8. And then let's go ahead and back under
+19:2619 minutes, 26 secondscustom properties add that display back on. So this the space 8 and all is still there. Um if we clear the style we'll see it's still there. It's just hidden.
+19:3619 minutes, 36 secondsUm so the gap UI is hidden. But that's how we would set that. And so now it's wrapping there. Um, if we want padding,
+19:4319 minutes, 43 secondsexact same process where we set that calc and we can go uh 8 rim and we'll say times uh we'll say large screen
+19:5319 minutes, 53 secondssize. Let's copy that and let's paste it down here. Um, whether we want it to be sticky, anything we want to change,
+20:0120 minutes, 1 secondwhether we want to change its alignment on mobile, um, I can just go uh to the text align at the bottom.
+20:0820 minutes, 8 secondstext align. I'll say we want the value to be center or start or end. And then what screen size? I'll say on medium.
+20:1620 minutes, 16 secondsAnd then what do you want it to be on desktop? I want it to be start on desktop. So that way it is only centered
+20:2320 minutes, 23 secondson this screen size. And on the next one it's just start. Um so here on our large
+20:3120 minutes, 31 secondsscreen size it's start on the medium it's center. And then I can do the align items. um that way I catch any button
+20:3820 minutes, 38 secondsgroup and stuff and the justify content um to also be the same value and so that the alignment set across each of them.
+20:4620 minutes, 46 secondsNow if you don't want to use apply those three things manually, you can also do the alignment uh center starter end which is going to set those three values
+20:5520 minutes, 55 secondsuh for you. Um but it won't allow you to override those three values across different screen sizes. So if you need custom alignment across the screen
+21:0421 minutes, 4 secondssizes, applying those manually is helpful. Um so now that we have that set, we've built this kind of layout um
+21:1121 minutes, 11 secondsusing only custom classes. So the same approach we use for the layout component can also be used for custom layouts like this one um to give us the most control
+21:2021 minutes, 20 secondswithout having to write a ton of custom code each time um to make our responsiveness with container queries.
+21:2621 minutes, 26 secondsSo, I hope this lesson helped with understanding the Lumos responsive variables.
+
+Sync to video time

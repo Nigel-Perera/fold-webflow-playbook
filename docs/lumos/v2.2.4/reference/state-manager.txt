@@ -1,0 +1,127 @@
+Chapter 1: Introduction to state manager
+0:000 secondsIn my last video, I showed a better way to create hover interactions in Web Flow. And today, I'm introducing an all-new state manager. This is for
+0:077 secondsstyling children inside active slides, open menu buttons, and so much more.
+0:1212 secondsThese are two separate systems so that they can work together. We can trigger one interaction on hover of a button and another whenever the buttons open or
+0:2020 secondsactive or something like that. These two systems work together to remove the majority of CSS that we'd write in Web Flow. And the hover interaction system
+0:2828 secondsgot quite a few upgrades as well. So we'll cover those in this video. So to create a simple hover interaction like this, we can either use CSS or web flow interactions/js.
+Chapter 2: Webflow interaction limitations
+0:3939 secondsNow with web flow interactions or JavaScript, it usually only applies to the elements that were there on page load. So if we add any new elements with
+0:4646 secondsfiltering or sort of modals or different things like that, those new elements wouldn't have the interaction automatically like they would with CSS.
+0:5454 secondsAlso, CSS is usually lighter on the browser and easier to override on devices that don't support hover or prefers reduced motion or any different
+1:021 minute, 2 secondsmedia query we'd like. So, generally for simple hovers, it's almost always preferred to use CSS when possible. Now, when we do this, we have to write some
+1:101 minute, 10 secondsCSS using our class name. So, when we hover the button, find the arrow inside and change its background color to purple. Now, here if we rename our class
+1:181 minute, 18 secondsor we rename our variable, our custom code breaks. So, let's delete our embed and make this native. We'll head to our variable panel and create a collection
+Chapter 3: Building native hover effects
+1:271 minute, 27 secondscalled trigger. And inside that, we'll create a number variable called on set to one by default. And then we'll create another number variable called off set
+1:351 minute, 35 secondsto zero. We'll create a new mode called active. And when active, we'll switch on to zero and off to one. Now, from this,
+1:431 minute, 43 secondswe'll be able to create all our hover interactions natively. So, we'll head to this button for instance. And if we were to switch its opacity to being off by
+1:511 minute, 51 secondsdefault, then we can say whenever we hover this parent, we'll go ahead and change the mode to being active. So that way when we hover the parent, the arrow
+2:002 minutesis fading up. Now in this case, we're not doing opacity, we're doing transform. So we'll apply a transform and we'll do rotate. And in this case,
+2:072 minutes, 7 secondswe want to add a calc here. We'll say 45°* 1. And we'll go ahead and switch that one to being off or on. So in this case, we want the rotate to be off by default.
+2:182 minutes, 18 secondsAnd when we hover, the rotate will be on. Now, we can do the same for color.
+2:232 minutes, 23 secondsSo if I head to this background color here, I'll switch it over to color mix.
+2:272 minutes, 27 secondsAnd usually color mix is good for mixing two colors. So I might want 60% of black and 40% of white mixed together to
+2:352 minutes, 35 secondscreate a new color. Now, in this case, we want this to be gray by default. And on hover, we want to change it to
+2:412 minutes, 41 secondspurple. So, we want 100% of gray and 0% of purple. Now, to do this, we're going to go ahead and add our calc. And we'll
+2:482 minutes, 48 secondssay 100% times on so that this color is on by default. And then we'll go ahead and switch this calc here to being 100%
+2:582 minutes, 58 secondstime off. So, this color is off by default. And that way, whenever we hover this, we'll notice that we're changing the background color. Now, we can do the same thing for the font color of this.
+3:083 minutes, 8 secondsWe'll head to color here, go color mix and paste this in. And we'll set the font color to being dark by default. And on hover, it changes to white. And so that the font color changes as well.
+3:203 minutes, 20 secondsNow, if we need to make any edits, we can make it from the style panel instead of having to find where the custom code was and which value we were rotating
+3:283 minutes, 28 secondsthis to. And also, we can rename our classes and variables freely without any code breaking. Now, sometimes we might not want elements to be completely on or off. So, we can do things like opacity.
+Chapter 4: Advanced trigger configurations
+3:393 minutes, 39 secondsWe'll go ahead and add a calc and we'll make the opacity be 1 and we'll say minus something like 0.6 and then we'll
+3:463 minutes, 46 secondssay* 1. So, when we do that here, we'll switch this one to being on by default.
+3:523 minutes, 52 secondsAnd so, what that's doing is it's taking 1 - 0.6. So, the opacity is going to be 0.4. And this on gets multiplied by the 0.6.
+4:024 minutes, 2 secondsSo, when it's on, this will be 1 - 0.6.
+4:054 minutes, 5 secondswhen it's off, this will be 1 minus zero, so it'll just be full opacity. So, when we do that here, we're able to just have very specific amounts. Now, in this
+4:144 minutes, 14 secondscase, I'm leaving this uh lower opacity on by default. And then when I go ahead and hover this entire card, and I go ahead and switch its mode over here to
+4:234 minutes, 23 secondsactive, now it's going to hover the paragraph. Now, notice how it's also triggering the button hover. Since this is just a variable, those hovers are
+4:314 minutes, 31 secondsinherited here on the button. Now, if we don't want that, we can go to the button and switch its default mode to being base. So, it no longer receives its
+4:404 minutes, 40 secondsstate from the parent. And that way, when we hover the parent, it doesn't affect the child. We have to hover that child separately. But in most cases, for
+4:474 minutes, 47 secondshover interaction specifically, we'll want them to inherit from their parent trigger. Now, let's set this opacity of the content to off so it's revealed on
+4:564 minutes, 56 secondshover. And the problem with Web Flow Hover is it also runs on touch devices.
+Chapter 5: Touch devices and CSS attributes
+5:005 minutesSo when the user taps the link, it'll flash briefly to the hovered state before switching them to the next page, which can feel like a bug. So we'll
+5:085 minutes, 8 secondsremove this native web flow hover from the card and also from the button. And we'll add a little bit of CSS instead that makes this more powerful and
+5:155 minutes, 15 secondsreusable. So here we anytime we have an attribute of data trigger with a value of hover, it's going to switch that element to the active state only on
+5:245 minutes, 24 secondsdevices that support hover. On devices that do not support hover, we can make an element in the active state by default by including a value of mobile.
+5:325 minutes, 32 secondsWe can also make it trigger the active state whenever we focus on an element.
+5:365 minutes, 36 secondsNow, I've switched this over to focus visible since this only runs when we actually tab onto that element. I had issues with focus within. When I would
+5:445 minutes, 44 secondsclick on a button, it would trigger the active state when we don't actually want that. So, focus visible works better here. And we can also preview some content by default by adding that value.
+5:545 minutes, 54 secondsSo to see them in action, we'll head to the card. Under attributes, we'll give it a data trigger and we can make it trigger on hover. We can also make it
+6:016 minutes, 1 secondtrigger whenever we tab onto this card or any of its children. And we can include these keywords in any order. And we can also preview this so it'll switch the entire card into the active state.
+6:126 minutes, 12 secondsBut on our live site, the card will not be in that state by default. This just makes it easy to edit the content. Now, we don't want this button in the active
+6:206 minutes, 20 secondsstate here. So I'll remove preview off of that. and I'll just add it onto this actual content element. So I'll add the data trigger with the value preview and
+6:286 minutes, 28 secondsthat way I can edit this text. But as soon as we go into this uh preview mode or we go to the publish site, the text will be hidden. Now we might also want
+6:366 minutes, 36 secondsthis text to be revealed on touch devices by default. So that's where we would add that keyword mobile and that way this element and all of its children
+6:446 minutes, 44 secondswill be in the active state for any touch devices. So let's combine this with our state manager. I'll head to variables and create a new collection
+Chapter 6: State manager implementation
+6:516 minutes, 51 secondscalled state. And in that we'll have a number variable called true set to one.
+6:566 minutes, 56 secondsAnd then we'll have a number variable called false set to zero. And we'll create a new mode called active where we switch true over to zero and false over
+7:047 minutes, 4 secondsto one. And then we'll head over to our embed and we'll paste our completed code for all of our data state and data triggers. Now with the data state
+7:127 minutes, 12 secondselements, they're set to the inactive state by default. so they don't inherit from their parent unlike the data triggers because we wouldn't want a
+7:207 minutes, 20 secondscheckbox to look checked just because it's inside of an active slide or anything like that. So we're making sure these data state elements don't inherit
+7:277 minutes, 27 secondsfrom the parent. Anything with an is active class will be in the active state by default. That's active slides, active tab links. Anything with a data state
+7:357 minutes, 35 secondschecked will allow us to listen for checked uh checkboxes or radios inside.
+7:407 minutes, 40 secondsAnything with a data current will allow us to listen for if a nav link is current or if it has a child. Maybe we apply this attribute to a div and the
+7:497 minutes, 49 secondschild link inside is current. So these work either way whether we apply it directly to the link or the link has a child inside of this attribute. And we
+7:577 minutes, 57 secondscan listen for data state open for things like the open web flow menu button. Uh we can have data state expanded for anything with aria expanded
+8:058 minutes, 5 secondsattributes. external will listen for any links that open in a new tab and allow us to style those children. So this is the CSS that I was using by default in
+8:148 minutes, 14 secondsLumos, but you might need to add other states depending on what you want to track in your project and this list will probably expand over time. So now that
+Chapter 7: Styling current page links
+8:228 minutes, 22 secondswe have that set, let's save this and we'll head to the link. The link is in the current state here. It's pointed to the current page. So we'll give it an
+8:298 minutes, 29 secondsattribute of data state and the value is going to be current. We'll apply that same attribute to each of these links.
+8:368 minutes, 36 secondsSo that once we're on the current page for that link, we'll be able to style the children. I only want this dot to show up inside of the current link. So
+8:438 minutes, 43 secondsfor its width here, we'll do a calc and we'll say 0.4 rim. We'll say times, we'll make that false. So this width is
+8:518 minutes, 51 secondsturned off by default and it's on whenever we're inside a current link. We want to do the same thing for the margin. So calc of 0.4 rim times false.
+8:598 minutes, 59 secondsAnd that'll make it off by default and only on for that current link. Now, we'll also want to combine some hovers to this. And we can actually make it
+9:089 minutes, 8 secondswhen we hover a link where we gray out the siblings. And that's with this data uh trigger group and data trigger hover
+9:159 minutes, 15 secondsother or focus other. So, we can make this trigger on both hover and focus.
+Chapter 8: Complex sibling interactions
+9:199 minutes, 19 secondsSo, this allows us to create some complex interactions that would normally require a lot of custom CSS. So we can give uh this parent div that holds all
+9:279 minutes, 27 secondsof our links a data we'll call it trigger group and then we can give each of the links define how we want to trigger these links. So I'll do data
+9:369 minutes, 36 secondstrigger whenever I focus on another link and I'll also do hover other. So if we only wanted this to trigger on hover, we
+9:449 minutes, 44 secondscould remove the focus and then I'll just repeat that across each of these.
+9:489 minutes, 48 secondsNormally these links would be components to speed up this process, but for now we'll do data trigger and then we'll apply that here. So then we can choose
+9:579 minutes, 57 secondswhich elements we want to fade. I don't want to fade the whole link, including these dots. I only want to animate the text. So on this text element here, I'll
+10:0410 minutes, 4 secondsgo ahead and apply a transition to opacity while we're at it. And let's go ahead and set the opacity here. Let's do
+10:1210 minutes, 12 secondsa calc. We'll do 1 - 0.8 8 * 1. And then for that one, we can do true or false if
+10:2110 minutes, 21 secondswe're trying to make this based off a state. Or we can do on or off if we're trying to make this based off a trigger.
+10:2710 minutes, 27 secondsSo we're going to do off here. So that opacity is off by default. And then whenever I hover an element, it's on for
+10:3410 minutes, 34 secondsthe siblings. And I can also tab onto an element. And again, it's going to gray out the siblings. Now, this opacity is a little too faded. We'd want to use a
+10:4210 minutes, 42 secondsstronger one. But that's how we can add those triggers to both the states and both the hovers. Here's just a couple use cases for the state manager. So here
+Chapter 9: Native hamburger menu animation
+10:5110 minutes, 51 secondswe have this open webflow nav button and whenever it's open we want to push the lines down and rotate them. So we have this data state attribute with a value
+10:5910 minutes, 59 secondsof open. So we can affect the children inside. Now how far we push those lines down depends on the thickness of the line and the gap between them to make a
+11:0811 minutes, 8 secondsperfect X. So, previously we'd had to write CSS like this where we use a nav thickness and a hamburger gap variable
+11:1511 minutes, 15 secondsas well. And if we were to rename our variable or our class names, this custom code would break. But now we can do this completely natively. So here on this
+11:2311 minutes, 23 secondsline element here, we can just add the transform we want using the thickness and the gap variables. And if we want to affect even the rotate whenever the
+11:3111 minutes, 31 secondslines open, we can do all that from the style panel without having to dig into custom code. Now, the state manager is also hugely helpful for dealing with
+Chapter 10: Dynamic active state styling
+11:3911 minutes, 39 secondscomplex selectors. So, here I want this first tab link to look like it's active without the client having to manually add is active class to whatever the
+11:4711 minutes, 47 secondsfirst link is. Now, sometimes we'll have these links directly within the slot, but sometimes we'll have a collection wrapper in the slot and the links will
+11:5411 minutes, 54 secondsbe inside each of the CMS items. So, we need to support multiple structures.
+11:5911 minutes, 59 secondsNow, we have this line inside here that I'm turning up the opacity on. I could be changing its background color on active or anything else. And the beauty
+12:0712 minutes, 7 secondsof this is the actual active styles are saved on the elements themselves.
+12:1112 minutes, 11 secondsThey're not saved in any custom CSS we write. So in our embed here inside of design mode inside the slot, I'll grab
+12:1812 minutes, 18 secondsthe first item as long as it's not a collection wrapper. And then if it is a collection wrapper, then I'll find the list inside that. Then the first CMS
+12:2612 minutes, 26 secondsitem. And then inside that CMS item, I'll find the component and switch it to the active state. And this will handle all children and anything else. Now,
+12:3412 minutes, 34 secondswith normal CSS, we'd have to do something like change the color over to black for those active links. And then if we want to style the color of the
+12:4212 minutes, 42 secondsline div inside, we'd have to find the line div inside each of these elements.
+12:4612 minutes, 46 secondsAnd now we're repeating this complex selector in lots of different places just to be able to change something here. And the background color that we
+12:5412 minutes, 54 secondsset on this line here isn't the same background color that's used on the is active uh state. So that would be completely out of sync. But with the
+13:0213 minutes, 2 secondsstate manager, we're just changing variables to turn the active state on or off. And the value of those is saved on the classes in Web Flow. So this little
+13:1113 minutes, 11 secondsbit of code we wrote here can affect any future children we might add inside of these active links. So we're able to
+13:1713 minutes, 17 secondsmore easily manage complex selectors and reuse those states in multiple different ways. One of the questions I got quite a
+Chapter 11: Accordion and animation options
+13:2513 minutes, 25 secondsfew times was how to change the rotation on things like accordion icons here. So, normally we'd had to dig into the custom
+13:3213 minutes, 32 secondscode, find that line of GAP, and change the rotation amount. So, if we want it to change from an arrow to an X, now we need our rotation degree to be something
+13:4013 minutes, 40 secondslike - 455°. And that wasn't always the easiest for someone not familiar with code to find. But by keeping this all in
+13:4713 minutes, 47 secondsthe style panel, it opens up all new possibilities, being able to switch it from things like component variants or any other state we might want. And I
+13:5513 minutes, 55 secondsjust have a CSS transition on here. But we can easily animate these states with GAP as well. So here on this element,
+14:0314 minutes, 3 secondsI'm animating the true variable from one to zero. I'm animating the false variable from 0 to one. And we can have
+14:1114 minutes, 11 secondsany kind of duration or easing. So we could apply this to the entire component or to individual elements within a component. If we want each element to
+14:1814 minutes, 18 secondshave its own duration, we could scrub this on scroll or anything else we can do with Gap while still leaving the actual values completely editable inside
+14:2714 minutes, 27 secondsof Web Flow. So that's an overview of the new trigger and state system I've designed for Web Flow. I'm excited to see what this will enable you to
+
+Sync to video time

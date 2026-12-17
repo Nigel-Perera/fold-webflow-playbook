@@ -1,0 +1,128 @@
+Chapter 1: Lumos v2.2 updates
+0:000 secondsLumos v2.2 is live and in this video we'll cover the latest updates. Web flow recently released the number prop and this powers a lot of the latest version
+0:088 secondsof Lumos. We can set our column count here for the large screen size. On our medium screen size, we might want it to also be two columns. If we set it to
+0:1616 secondszero, it can inherit from the previous screen size. So we'll do that here. And then on our small screen size, we'll switch it to a one column grid. Now this
+0:2525 secondsis set to the default variant. So, it's looking at the width of the entire container to know when to wrap. We could set it to the self-contained variant and
+0:3333 secondsthen it'll look at its own width. And all that's doing is on that variant, we're setting the container type inline size to that parent div. This is what we normally apply to our container class.
+0:4343 secondsSo, it looks at the width of this grid.
+0:4646 secondsSince this grid is just as wide as our small screen, it's going to show the small screen version here. And notice how even our padding on the cards is
+0:5454 secondschanging to be what it would be on that small screen. So we'll cover how that works in just a bit. And then once our layout wraps here and it's as wide as
+1:021 minute, 2 secondsthe container, it's as wide as our medium screen. So that's what we're using here. And so we can control that.
+1:081 minute, 8 secondsThat's how the self-contained variant works. Now with the auto fit variant, I'll go ahead and put this in the section. We can go ahead and set the
+Chapter 2: Grid variant options
+1:161 minute, 16 secondsmaximum column count. So never have more than three columns or four or whatever size we'd like. And then we can set the
+1:231 minute, 23 secondsminimum size of those columns. So never let the columns get smaller than 19 rim, for instance. So in this case, they've already wrapped, but on a larger screen
+1:321 minute, 32 secondssize, they might still be three cards side by side. And we'll notice that if we switch this over to the autofill variant, then we have this empty space.
+1:401 minute, 40 secondsIt's filling in the grid with empty space depending on our minimum uh column size and how many cards it can fit.
+1:471 minute, 47 secondsWhereas with the auto fit variant, it's going to stretch them out um to fit within the entire grid. And the medium
+1:541 minute, 54 secondsand small screen sizes don't really do anything on this auto fit and autofill variance here. Now, with the component
+Chapter 3: Number prop functionality
+2:022 minutes, 2 secondsprops, we can set what the max and min value should be for each prop. So, for the large screen size, we're never letting it get smaller than one, max of
+2:112 minutes, 11 seconds12. The decimals here, we usually want zero. So, no decimal points at all. and then the default number for that. And
+2:182 minutes, 18 secondsthen for the medium screen size, we let it go all the way down to zero so it can inherit from the previous screen size if needed. Now, this number prop is also
+2:262 minutes, 26 secondsused on this paragraph element here in any of our text components. So, we can dial in exactly what we want the max width to be. A max width that looks
+2:352 minutes, 35 secondsgreat for one piece of text might look terrible for another. So, it's really important to have that flexibility to dial that in when the copy changes. And
+2:442 minutes, 44 secondswe'll notice that if we go ahead and set the max width to negative one, that will be no max width at all. So we can completely remove it. If I hold the
+2:522 minutes, 52 secondsshift key, it'll increment by 10 digits like so. And if we take a look at this, we can use that since it's just a number
+3:003 minutesvariable, we can use it however we'd like. So I'm taking it that number if it's 44 multiplied by 1 CH is going to
+3:063 minutes, 6 secondsbe 44 CH. But we can use it as a rim unit. We could use it as a percent if we want to set the width of an element from
+3:133 minutes, 13 secondszero to 100%. Or however we want to use that unit. Now I also have this overlay element here and we can dial in the
+3:213 minutes, 21 secondsstrength of the overlay depending on the brightness of the image underneath. And that value is going to be different across variants. So here the top of it,
+3:293 minutes, 29 secondsnotice how dark it is. And then if we go to the gradient variant, full strength is a little bit lighter on that gradient variant. So if we open up this
+3:373 minutes, 37 secondscomponent, we'll notice that we're just taking the um number here divide it by 100. So if this is 50 divided by 100,
+3:443 minutes, 44 secondsthat would be 0.5 and then multiplied by 60. So that'll give us half of whatever this value is. Um so this is where we
+3:523 minutes, 52 secondscan set our max value. So it's 60%, darkness is the max on that variant, whereas on this other variant, 80% is
+3:593 minutes, 59 secondsthe max. And we can also use uh clamp if we want to set a max anamin value. So there's all kinds of ways we can use this. Now, practically how this works is
+Chapter 4: Data number attributes
+4:084 minutes, 8 secondswe have a data number attribute and we connect its value to the component prop.
+4:134 minutes, 13 secondsSo whenever the value is 40, we set a number variable to also be 40. And we're supporting numbers -1 through 100. We
+4:214 minutes, 21 secondscan multiply that number by any unit we want. Use it however we want. In the style panel, the CSS is less than 3 kilobytes, and it makes things so much
+4:294 minutes, 29 secondseasier for the client to maintain through that number prop. And we will notice we also have when the value is set to negative one we set the number
+4:384 minutes, 38 secondsvariable back to its initial value which was nothing. That's important because without this if it was set to negative one it could inherit from any parents
+4:464 minutes, 46 secondsthat are also using that number uh attribute in different ways. So it's important that we have this uh negative one uh initial if we want to set the
+4:554 minutes, 55 secondsvalue to nothing without inheriting from a parent. And when it's time to apply that, we just connect that data number attribute to whatever component prop we
+5:045 minutes, 4 secondsplan to use with whatever default values, min and max, that we want.
+Chapter 5: Nested grid inheritance
+5:085 minutes, 8 secondsNotice how when we set the gap on the parent grid, the child grid also inherits that gap unless we override the child's gap. This is helpful in places
+5:175 minutes, 17 secondswhere we're nesting grids and we want the child grid to inherit the parent gap. This works because our gap uh is set to a dynamic variable here and its
+5:265 minutes, 26 secondsvalue changes depending on this variable mode. This is important for our auto fit and autofill grids to work correctly.
+5:335 minutes, 33 secondsBut it has the added benefit of that when we apply a gap to any kind of parent grid. Even if it's not a direct parent, the child will receive the value of that variable until we override it.
+Chapter 6: Responsive spacing system
+5:445 minutes, 44 secondsWith the new responsive system in Lumos, we can adjust the size of anything across a couple key screen sizes without having to use Web Flow breakpoints so
+5:525 minutes, 52 secondsthat our site is completely accessible and has the added benefit of allowing us to enable container queries whenever we want. So that an element responds to the
+6:016 minutes, 1 secondspace it actually has. Meaning it can have more padding here, but when there's less space available, it can automatically adjust to its context.
+6:086 minutes, 8 secondsPreviously to do something like this, we'd had to write a lot of custom code.
+6:126 minutes, 12 secondsBut the new responsive collection in Lumos makes this so much easier. So here we have a large, medium, small, and extra small variable. On our large mode,
+6:206 minutes, 20 secondsonly the large variable set and everything else is zero. For the medium mode, only that medium variable set to one. Everything else is zero. And that
+6:286 minutes, 28 secondsjust continues all the way down. In most cases, it's fine to just attach a single fluid size to an element. But there are some cases where maybe the layout
+6:366 minutes, 36 secondschanges and we need to add or remove or adjust sizes across our different screen sizes. So to do that, we can head to this card for instance, and I'll go
+6:446 minutes, 44 secondsahead and open up its padding. And I'm applying my space 7 variable here to the large and medium screen size. I'm applying space 5 to the small and extra
+6:546 minutes, 54 secondssmall screen size. But I can combine this in any way I want. So I might go ahead and apply space 7 to the large, medium, and small screen size, and space
+7:027 minutes, 2 seconds5 only goes on the extra small screen size. Or I can give each screen size a unique value. So, I can go ahead and set space 6 here on the medium screen size.
+7:137 minutes, 13 secondsAnd I'll go ahead and set something like space 5 here on the small screen size.
+7:187 minutes, 18 secondsAnd let's go with space 4 on the extra small screen size. And once we start to apply this, we can use that same thing
+7:257 minutes, 25 secondsfor gaps and anything else we want to set here. And it's going to be connected to the same sort of responsive system
+7:337 minutes, 33 secondsfor our grids and any other layouts on our site. In the latest version of Lumos, most components don't have classes on by default. So things like
+Chapter 7: Component class updates
+7:407 minutes, 40 secondsthe image, the heading are completely clear of classes. And previous versions, if we drop in an image, it would automatically have an aspect ratio and a
+7:487 minutes, 48 secondsbackground color class. And text elements would have some margin bottom.
+7:527 minutes, 52 secondsThey would need this class of view child contain if we want to contain the child and max width. And that starts to add up the number of classes we're using on an
+8:018 minutes, 1 secondelement. So instead here the image uh component here we'll notice just has a default aspect ratio. It has a default sort of background color applied and we
+8:108 minutes, 10 secondscan always override that on a per element basis if we ever need to add a class but that class doesn't have to be on by default. So if we're using a PNG
+8:188 minutes, 18 secondsimage we can give our uh background color transparent here. If we want to remove the bottom margin or change it to a different bottom margin we can
+8:268 minutes, 26 secondsoverride that there. And our text elements have the same default styles uh that u childc contain would normally have. So it has that it has the default
+8:358 minutes, 35 secondsbottom margin. And if we want to override that, we can give it a min width of auto and that way it doesn't have those u childc contain styles if we want it to contain the parent instead.
+8:468 minutes, 46 secondsUm but we don't have to have as many classes on elements. And the newest version also makes heavy use of varants.
+8:538 minutes, 53 secondsSo, previously, if we had sort of an aspect ratio on this image here, and we were to want to use it as a background image, we need to make sure to remove
+9:029 minutes, 2 secondsthat aspect ratio so it doesn't overflow and then give it a class like cover absolute. But instead, with this latest version, we can just switch it to the
+9:109 minutes, 10 secondscover variant. And even if we forget to remove the aspect ratio, it's fine because it unsets the aspect ratio and make sure it can override the utility on
+9:199 minutes, 19 secondsthis variant and gives it all the correct styles we want when an image should cover the space it's in. So, we can just easily switch the variant for
+9:269 minutes, 26 secondsthis button here instead of having to drop in a separate text link component.
+9:309 minutes, 30 secondsWe can just switch over to our text link style like so. This is made possible by Lumos's new uh trigger and state
+Chapter 8: State manager improvements
+9:379 minutes, 37 secondsmanager. So we can easily switch the trigger states of elements across variants um without having to create separate components for every little
+9:459 minutes, 45 secondsthing which really speeds up the workflow. We can really see the state manager in action here where we can have unique states for each of these
+9:529 minutes, 52 secondsdifferent variants here. We can style exactly how they should look without having to write a bunch of custom code.
+9:599 minutes, 59 secondsSo, if I were to go into the component, we'll notice for this button variant here, I've gone ahead and set the base color to have a transparent background
+10:0710 minutes, 7 secondscolor. And then when we go ahead and check it, I've gone ahead and set it to have a dark background color on check.
+10:1310 minutes, 13 secondsNow, the border color here will be a transparent color by default. And then whenever we check it, the border color will change to this solid color here.
+10:2210 minutes, 22 secondsAnd that can change across each of the different variants. So here on this toggle element, I can go ahead and have this the background on this little
+10:3010 minutes, 30 secondselement here instead of on the entire parent. And that can be faded by default and then when it's checked, it can change to a solid color. Or I could
+10:3810 minutes, 38 secondseasily just switch it over to the brand color when checked without having to dig into any kind of custom code and find where those values were set. All of the
+Chapter 9: Nested slot functionality
+10:4610 minutes, 46 secondsinteractive components got some big upgrades as well. A big part of what makes Lumo so special is the community behind it and all of the feedback that
+10:5410 minutes, 54 secondsyou send in. One feedback that came through quite a lot is we can have cards inside of the slider slot or we can have a collection list, but sometimes when
+11:0211 minutes, 2 secondswe're inside a closed component like this, we actually want to nest another slot instead. That way, we can go outside of the component and add the
+11:1011 minutes, 10 secondscards from there. Previously, this wasn't possible. Notice how it's not even quite looking right. But with the new update here, all we have to do is
+11:1811 minutes, 18 secondsgive that slot a class of display contents and the JavaScript will know to remove this element, grab the cards
+11:2611 minutes, 26 secondsinside it, and add them directly within the original slot. So now everything looks fine here. And we can nest the
+11:3311 minutes, 33 secondsslots up to two times. So we can have two slots inside before we get to the actual card or collection list. And that works for the accordians and the tab
+11:4211 minutes, 42 secondscomponents as well. The Lumos docs is also getting a major upgrade. Caleb Marini is writing the latest version of the docs. He's an excellent writer and
+Chapter 10: Lumos documentation upgrade
+11:5111 minutes, 51 secondsso great at taking technical things and making them feel simple. He was maintaining his own version of Luluos docs for his clients and he has
+11:5911 minutes, 59 secondsgraciously agreed to write the latest versions. He's already created a client guide for clients to understand how to use Lumos. Getting started and filling
+12:0712 minutes, 7 secondsin a lot of these details. Now the Lumos docs have been completely moved to notion. So whenever you start a project
+12:1512 minutes, 15 secondsyou can duplicate the Lumos docs and then start filling in any custom classes, variables or components you add for your client, add them to your own
+12:2312 minutes, 23 secondscustom docs that you can give your client later. So if another developer comes on years down the road, they can understand what you added, where it is,
+12:3112 minutes, 31 secondsand there's completely custom documentation for your project. These docs, because they're in Notion, also have a great search system. So, if I
+12:3912 minutes, 39 secondswant to find out what the U alignment class does, I can just search that and it goes straight to the page explaining what that class is and a pretty great
+12:4812 minutes, 48 secondsdatabase as well. So, if I go into components, I can see down here at the bottom a list of all the different components we have and if I want to go
+12:5612 minutes, 56 secondsinto maybe the grid component here and open that up, I can read about what each of the different properties do and how
+13:0313 minutes, 3 secondsto use that component. From here, there's also in the Lumos docs, each version now is going to have its own um
+13:1113 minutes, 11 secondssort of docs. So, if I go into the change log going forward, any new versions have their own docs. So, I can uh go here to v 2.1, open it up and see
+13:2013 minutes, 20 secondswhat was changed and I can go to the docs for that version here. And you'll also notice that the way version numbers
+13:2913 minutes, 29 secondshandled is being changed. So previously, Lumos only documented major changes and there were a lot of minor changes in
+13:3613 minutes, 36 secondsbetween that didn't really get documented. So going forward, uh the big number here will be for any big changes.
+13:4313 minutes, 43 secondsSo the next big version would be 2.3, but there could be lots of little changes in between. So we could have a 2.23
+13:5213 minutes, 52 secondsif there's 13 little changes before the next major version. So um the major versions will really dictate uh when
+13:5913 minutes, 59 secondsthat middle number switches over and it's basically when a big change happens. So like web flow introduced the number component prop web flow releases
+14:0814 minutes, 8 secondsuh custom component labels tool tips prioritizes search. Um other big updates was web flow allowed CSS functions in
+14:1614 minutes, 16 secondsthe variable panel or when they released native variable modes. So usually big updates like that is what triggers a whole new version. Um but smaller
+14:2514 minutes, 25 secondsupdates will be things like community feedback on interactive components variants and little things like that.
+Chapter 11: Utility class overview
+14:3114 minutes, 31 secondsLastly under class naming and then all utility classes and attributes. We can see a list of every class and every data attribute used in Lumos. We can filter
+14:4014 minutes, 40 secondsby the different types and we can open it up to learn more about what that class or attribute does and of course we
+14:4714 minutes, 47 secondscan search through this as well. So this is an overview of the major updates within V2.2. 2, but be sure to go
+14:5414 minutes, 54 secondsthrough the docs in Clonable to discover everything this latest version has to offer.
+
+Sync to video time
